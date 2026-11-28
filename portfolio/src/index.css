@@ -198,3 +198,8 @@
 }
 
 @keyframes blink { 50% { opacity: 0; } }
+/* Dark, thin scrollbar inside the intro terminal. */
+.term-scroll { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / 0.35) transparent; }
+.term-scroll::-webkit-scrollbar { width: 8px; }
+.term-scroll::-webkit-scrollbar-track { background: transparent; }
+.term-scroll::-webkit-scrollbar-thumb { background: rgb(148 163 184 / 0.35); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }

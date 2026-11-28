@@ -228,7 +228,7 @@ export default function Terminal() {
         onClick={() => {
           if (ready && window.matchMedia("(hover: hover)").matches) input.current?.focus({ preventScroll: true });
         }}
-        className="min-h-0 flex-1 cursor-text overflow-y-auto whitespace-pre-wrap break-words px-4 py-3.5"
+        className="term-scroll min-h-0 flex-1 cursor-text overflow-y-auto whitespace-pre-wrap break-words px-4 py-3.5"
       >
         {lines.map((l) =>
           "cmd" in l ? (
