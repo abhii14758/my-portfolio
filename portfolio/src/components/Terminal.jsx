@@ -168,7 +168,7 @@ export default function Terminal() {
           start();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.6 }
     );
     io.observe(el);
     return () => {

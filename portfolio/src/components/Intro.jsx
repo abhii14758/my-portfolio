@@ -30,7 +30,7 @@ export default function Intro() {
           cycle.to("[data-i='focus']", { duration: 0.9, scrambleText: { text: next, chars: TOKENS, speed: 0.6 } }, "+=1.9");
         });
 
-        // The intro drifts and fades a little as you scroll past it.
+        // The intro text drifts and fades a little as you scroll past it. The terminal stays solid, since people use it.
         gsap.to("[data-i='content']", {
           yPercent: -8, autoAlpha: 0.35, ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
@@ -51,8 +51,8 @@ export default function Intro() {
       </div>
 
       <div className="container-x">
-        <div data-i="content" className="grid items-center gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-          <div>
+        <div className="grid items-center gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+          <div data-i="content">
             <p data-i="hello" className="font-mono text-sm text-accent">
               <span aria-hidden>&gt; </span>{profile.greeting}
             </p>
