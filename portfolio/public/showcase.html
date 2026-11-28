@@ -96,7 +96,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 
 /* 4 logs */
 .flow { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--p-line); flex: none; flex-wrap: wrap; }
-.flow span { font-size: 11px; padding: 4px 7px; border-radius: 5px; color: var(--p-dim); border: 1px solid var(--p-line); transition: all .25s; }
+.flow span { font-size: 10.5px; padding: 3px 5px; border-radius: 5px; color: var(--p-dim); border: 1px solid var(--p-line); transition: all .25s; }
 .flow span.on { color: #082f49; background: var(--p-sky); border-color: var(--p-sky); }
 .logs { font-size: 12px; line-height: 1.55; }
 .log { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; padding: 2px 0; animation: in .3s ease-out; }
@@ -454,16 +454,16 @@ class Abhi:
   const col = { me: '#fbbf24', proj: '#38bdf8', sk: '#a78bfa' };
   function step() {
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + .01, f = 900 / d2;
+      const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + .01, f = 2600 / d2;
       const d = Math.sqrt(d2); a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
     }
     edges.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-      const L = (a.kind === 'me' || b.kind === 'me') ? 95 : 62, f = (d - L) * .02; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; });
+      const L = (a.kind === 'me' || b.kind === 'me') ? 120 : 72, f = (d - L) * .02; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; });
     const t = performance.now() / 1000;
     nodes.forEach((n, i) => {
       if (n.kind === 'me') { n.x *= .8; n.y *= .8; n.vx = n.vy = 0; return; }
       if (!RM) { n.vx += Math.sin(t * .7 + i) * .05; n.vy += Math.cos(t * .6 + i * 1.3) * .05; }
-      n.vx -= n.x * .004; n.vy -= n.y * .004; n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
+      n.vx -= n.x * .0015; n.vy -= n.y * .0015; n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
       const mx = W / 2 - 30, my = H / 2 - 24; n.x = Math.max(-mx, Math.min(mx, n.x)); n.y = Math.max(-my, Math.min(my, n.y));
     });
   }
@@ -511,8 +511,8 @@ class Abhi:
     ['Research', 'A transfer-learning study on a 21-class bone marrow cell dataset compared 8 CNNs; Xception performed best at 83% accuracy.'],
   ];
   const STOP = new Set('a an the of to in on and or is are was were what how why does do did you your abhi his he for with about by from into at it its that this which who'.split(' '));
-  const SYN = { duplicate: 'duplicat', reingest: 'ingest', rerank: 'rerank', reranker: 'rerank', reranking: 'rerank', forecast: 'forecast', graph: 'graph', kg: 'graph', monitor: 'observ', monitoring: 'observ', observability: 'observ', cost: 'cost', search: 'search', embed: 'embed', embedding: 'embed', isro: 'isro', pdf: 'pdf', ocr: 'ocr', accuracy: 'accuracy', leukemia: 'marrow', cancer: 'marrow' };
-  const toks = s => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, ' ').split(/[\s-]+/).filter(w => w && !STOP.has(w)).map(w => SYN[w] || w.slice(0, 6));
+  const SYN = { duplicate: 'duplicat', reingest: 'ingest', rerank: 'rerank', reranker: 'rerank', reranking: 'rerank', forecast: 'forecast', graph: 'graph', kg: 'graph', monitor: 'observ', monitoring: 'observ', traced: 'observ', llm: 'llm', observability: 'observ', cost: 'cost', search: 'search', embed: 'embed', embedding: 'embed', isro: 'isro', pdf: 'pdf', ocr: 'ocr', accuracy: 'accuracy', leukemia: 'marrow', cancer: 'marrow' };
+  const toks = s => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, ' ').split(/[\s-]+/).map(w => w.replace(/\.+$/, '')).filter(w => w.length > 2 && !STOP.has(w)).map(w => SYN[w] || SYN[w.replace(/(ing|ed|s)$/, '')] || w.slice(0, 6));
   const DT = DOCS.map(d => new Set(toks(d[1] + ' ' + d[0])));
   const steps = document.getElementById('rsteps'), q = document.getElementById('rq'), pre = document.getElementById('rpre');
   ['How is re-ingestion handled?', 'What does the reranker do?', 'How was ISRO forecasting scored?', 'How is the LLM monitored?'].forEach(t => {
@@ -525,12 +525,14 @@ class Abhi:
     const s1 = box('1 · embed', 'toy vector', '<div class="vec">' + Array.from({ length: 32 }, (_, i) => { let h = 0; for (const c of text + i) h = (h * 31 + c.charCodeAt(0)) % 997; return `<i style="height:${15 + h % 85}%"></i>`; }).join('') + '</div>');
     const s2 = box('2 · search', 'top 4 of 10', ''); const s3 = box('3 · rerank', 'cut < 0.5', ''); const s4 = box('4 · answer', '', '');
     s1.classList.add('on'); await sleep(600); if (id !== run) return;
-    const scored = DOCS.map((d, i) => { const hits = qt.filter(w => [...DT[i]].some(x => x.startsWith(w) || w.startsWith(x))).length;
-      return { i, s: hits / Math.sqrt(Math.max(1, qt.length) * 4) }; }).sort((a, b) => b.s - a.s).slice(0, 4);
+    const m = (w, x) => x === w || (w.length > 3 && x.length > 3 && (x.startsWith(w) || w.startsWith(x)));
+    const idf = w => Math.log(1 + DOCS.length / (1 + DT.filter(t => [...t].some(x => m(w, x))).length));
+    const scored = DOCS.map((d, i) => { const raw = qt.filter(w => [...DT[i]].some(x => m(w, x))).reduce((a, w) => a + idf(w), 0);
+      return { i, s: raw / Math.sqrt(DT[i].size) }; }).sort((a, b) => b.s - a.s).slice(0, 4);
     const max = scored[0].s || 1;
     s2.innerHTML += scored.map(h => `<div class="hit"><b>${h.s.toFixed(2)}</b><span>${esc(DOCS[h.i][1].slice(0, 70))}…</span></div>`).join('');
     s2.classList.add('on'); await sleep(800); if (id !== run) return;
-    const rr = scored.map(h => ({ ...h, r: h.s === 0 ? 0 : Math.min(.98, .25 + .73 * h.s / max) })).sort((a, b) => b.r - a.r);
+    const rr = scored.map(h => ({ ...h, r: h.s === 0 ? 0 : .2 + .78 * Math.pow(h.s / max, 1.6) })).sort((a, b) => b.r - a.r);
     s3.innerHTML += rr.map(h => `<div class="hit ${h.r < .5 ? 'cut' : ''}"><b>${h.r.toFixed(2)}</b><span>${esc(DOCS[h.i][0])}</span></div>`).join('');
     s3.classList.add('on'); await sleep(800); if (id !== run) return;
     const keep = rr.filter(h => h.r >= .5);
