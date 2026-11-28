@@ -9,7 +9,7 @@ export const profile = {
   email: "abhibhimani14758@gmail.com",
   phone: "+91 75728 43778",
   phoneHref: "tel:+917572843778",
-  resume: "/Abhi_Bhimani_Resume.pdf",
+  resume: "Abhi_Bhimani_Resume.pdf",
   socials: {
     github: "https://github.com/abhii14758",
     linkedin: "https://www.linkedin.com/in/abhi-bhimani-8b44ab246/",
