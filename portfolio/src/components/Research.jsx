@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ArrowUpRight, BookOpen, Github, Presentation } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github, GraduationCap, Presentation } from "lucide-react";
 import { profile, projects, research } from "../data/content";
 import { MOTION, ScrollTrigger, gsap, useGSAP, useMagnet, useTilt } from "../lib/gsap";
 import { Section, SectionHeader, onSpotlightMove } from "./ui";
@@ -98,7 +98,11 @@ export default function Research() {
         })}
       </div>
 
-      <div className="mt-10 flex justify-center">
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={profile.socials.scholar} target="_blank" rel="noreferrer" data-magnet className="btn-ghost group">
+          <GraduationCap size={16} /> Google Scholar profile
+          <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
         <a href={profile.socials.github} target="_blank" rel="noreferrer" data-magnet className="btn-ghost group">
           <Github size={16} /> More on GitHub
           <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

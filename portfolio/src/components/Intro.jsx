@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, Github, GraduationCap, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "../data/content";
 import { MOTION, TOKENS, gsap, useGSAP, useMagnet } from "../lib/gsap";
 import VectorField from "./VectorField";
@@ -120,6 +120,9 @@ export default function Intro() {
               </a>
               <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="icon-btn" aria-label="LinkedIn">
                 <Linkedin size={17} />
+              </a>
+              <a href={profile.socials.scholar} target="_blank" rel="noreferrer" className="icon-btn" aria-label="Google Scholar">
+                <GraduationCap size={17} />
               </a>
               <a href={`mailto:${profile.email}`} className="icon-btn" aria-label="Email">
                 <Mail size={17} />
