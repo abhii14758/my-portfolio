@@ -40,7 +40,7 @@ export default function Contact() {
               Let's build something <span className="text-gradient">intelligent</span>.
             </h2>
             <p className="relative mx-auto mt-5 max-w-xl text-base text-muted sm:text-lg">
-              Open to conversations about GenAI, RAG and knowledge-graph systems, ML engineering roles and collaborations.
+              Happy to talk about RAG, document intelligence, LLM infrastructure, or an interesting engineering problem you're working on.
             </p>
 
             <div className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

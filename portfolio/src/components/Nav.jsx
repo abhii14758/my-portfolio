@@ -79,7 +79,7 @@ export default function Nav() {
             <span className="hidden sm:inline">{profile.name}</span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (
               <li key={n.id}>
                 <a
@@ -126,7 +126,7 @@ export default function Nav() {
             </a>
             <button
               type="button"
-              className="icon-btn h-9 w-9 md:hidden"
+              className="icon-btn h-9 w-9 lg:hidden"
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -145,7 +145,7 @@ export default function Nav() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden md:hidden"
+              className="overflow-hidden lg:hidden"
             >
               <ul className="container-x flex flex-col gap-1 pb-5">
                 {nav.map((n) => (

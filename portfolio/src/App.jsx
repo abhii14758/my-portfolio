@@ -2,11 +2,11 @@ import { MotionConfig } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import Expertise from "./components/Expertise";
+import CaseStudies from "./components/CaseStudies";
+import Research from "./components/Research";
+import Toolkit from "./components/Toolkit";
 import About from "./components/About";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Recognition from "./components/Recognition";
 import Contact from "./components/Contact";
 import { profile } from "./data/content";
 
@@ -22,11 +22,11 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <Expertise />
+        <CaseStudies />
+        <Research />
+        <Toolkit />
         <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Recognition />
         <Contact />
       </main>
       <footer className="border-t hairline">
