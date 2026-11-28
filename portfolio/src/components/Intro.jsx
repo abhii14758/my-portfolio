@@ -71,11 +71,14 @@ export default function Intro() {
               <span className="inline-flex items-center gap-1"><MapPin size={15} className="text-accent" /> {profile.location}</span>
             </p>
 
-            <p data-i="fade" className="mt-7 font-display text-2xl font-medium tracking-tight sm:text-3xl">
+            <p data-i="fade" className="mt-7 font-display text-[1.4rem] font-medium tracking-tight sm:text-3xl">
               I work on{" "}
               <span className="sr-only">{profile.focus.join(", ")}</span>
-              <span data-i="focus" aria-hidden className="text-gradient">{profile.focus[0]}</span>
-              <span aria-hidden className="ml-0.5 inline-block w-[0.5ch] animate-pulse-dot text-accent2">_</span>
+              {/* On phones the rotating phrase gets its own line, so a long phrase never pushes the text below it around. */}
+              <span className="block whitespace-nowrap sm:inline">
+                <span data-i="focus" aria-hidden className="text-gradient">{profile.focus[0]}</span>
+                <span aria-hidden className="ml-0.5 inline-block w-[0.5ch] animate-pulse-dot text-accent2">_</span>
+              </span>
             </p>
 
             <p data-i="fade" className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{profile.intro}</p>
