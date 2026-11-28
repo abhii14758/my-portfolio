@@ -257,11 +257,11 @@ export default function Terminal() {
           </div>
         )}
         {ready && (
-          <div className="relative flex min-h-[1.6em] items-baseline">
+          <div className="flex min-h-[1.6em] items-baseline">
             <Prompt />
             {/* A blinking block waits at the prompt until someone clicks in. */}
             {!focused && !value && (
-              <span aria-hidden className="caret-blink pointer-events-none absolute inline-block h-[1.1em] w-[0.6em] translate-y-[2px] bg-[#38bdf8]/80" style={{ marginLeft: 0 }} />
+              <span aria-hidden className="caret-blink pointer-events-none inline-block h-[1.1em] w-[0.6em] flex-none translate-y-[2px] bg-[#38bdf8]/80" />
             )}
             <input
               ref={input}
