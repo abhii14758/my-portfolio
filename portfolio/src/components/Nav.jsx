@@ -65,7 +65,9 @@ export default function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <motion.div className="h-0.5 origin-left bg-accent" style={{ scaleX: progress }} aria-hidden />
+      <div className="overflow-hidden" aria-hidden>
+        <motion.div className="h-0.5 origin-left bg-accent" style={{ scaleX: progress }} />
+      </div>
       <div
         className={`transition-all duration-300 ${
           scrolled || open ? "border-b hairline bg-bg/75 backdrop-blur-xl" : "border-b border-transparent"
