@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { profile, timeline } from "../data/content";
-import { MOTION, gsap, useGSAP } from "../lib/gsap";
+import { DIGITS, MOTION, gsap, useGSAP } from "../lib/gsap";
 import { Reveal, Section, SectionHeader } from "./ui";
 
 export default function About() {
@@ -16,10 +16,10 @@ export default function About() {
           scrollTrigger: { trigger: "[data-tl]", start: "top 75%", end: "bottom 60%", scrub: 0.5 },
         });
         gsap.utils.toArray("[data-entry]").forEach((el) => {
-          gsap.from(el, {
-            x: -18, autoAlpha: 0, duration: 0.7, ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 78%", once: true },
-          });
+          gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", once: true } })
+            .from(el.querySelector("[data-node]"), { scale: 0, duration: 0.45, ease: "back.out(3)" })
+            .to(el.querySelector("[data-period]"), { duration: 0.7, scrambleText: { text: "{original}", chars: DIGITS, speed: 0.6 } }, 0)
+            .from(el.querySelectorAll("[data-body]"), { x: -18, autoAlpha: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.05);
         });
       });
     },
@@ -45,14 +45,15 @@ export default function About() {
             {timeline.map((t, i) => (
               <li key={t.period} data-entry className="relative">
                 <span
+                  data-node
                   className={`absolute -left-8 top-1.5 h-[11px] w-[11px] rounded-full border-2 border-accent ${i === 0 ? "bg-accent shadow-[0_0_0_5px_rgb(var(--accent)/0.15)]" : "bg-bg"}`}
                   aria-hidden
                 />
-                <p className="font-mono text-xs uppercase tracking-wider text-subtle">{t.period}</p>
-                <p className="mt-1 font-display text-lg font-semibold">
+                <p data-period className="font-mono text-xs uppercase tracking-wider text-subtle">{t.period}</p>
+                <p data-body className="mt-1 font-display text-lg font-semibold">
                   {t.title} <span className="font-normal text-muted">· {t.org}</span>
                 </p>
-                <p className="mt-0.5 text-sm text-muted">{t.note}</p>
+                <p data-body className="mt-0.5 text-sm text-muted">{t.note}</p>
               </li>
             ))}
           </ol>

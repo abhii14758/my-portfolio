@@ -120,7 +120,11 @@ export default function VectorField({ className = "" }) {
       ctx.beginPath(); ctx.arc(qx, qy, 4, 0, Math.PI * 2); ctx.fill();
       ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
       ctx.fillStyle = `rgb(${colors.accent2})`;
-      ctx.fillText(`query · top-${K}`, qx + 14, qy + 22);
+      // Keep the label inside the canvas, flipping it to the left near the right edge.
+      const label = `query · top-${K}`;
+      const lw = ctx.measureText(label).width;
+      const lx = qx + 14 + lw > w - 6 ? qx - 14 - lw : qx + 14;
+      ctx.fillText(label, Math.max(6, lx), Math.min(h - 6, qy + 22));
     }
 
     const tick = (now) => {

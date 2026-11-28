@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>responsive check</title>
+<style>
+body{margin:0;font:12px ui-monospace,monospace;background:#ddd;display:flex;gap:16px;padding:12px;align-items:flex-start}
+.f{display:flex;flex-direction:column;gap:6px}
+iframe{border:1px solid #888;background:#fff}
+pre{margin:0;white-space:pre-wrap;max-width:430px;background:#fff;padding:4px}
+</style></head><body>
+<script>
+const p = new URLSearchParams(location.search);
+const widths = (p.get("w") || "360,390,430").split(",").map(Number);
+const hash = p.get("h") || "";
+const height = Number(p.get("ht") || 820);
+const scroll = Number(p.get("y") || 0);
+widths.forEach((w) => {
+  const box = document.createElement("div"); box.className = "f";
+  const out = document.createElement("pre"); out.textContent = w + "px: loading";
+  const f = document.createElement("iframe");
+  f.width = w; f.height = height; f.src = "/" + (hash ? "#" + hash : "");
+  box.append(out, f); document.body.append(box);
+  f.onload = () => setTimeout(() => {
+    const win = f.contentWindow, d = f.contentDocument;
+    if (scroll) win.scrollTo(0, scroll);
+    const vw = d.documentElement.clientWidth;
+    const clipped = (el) => { for (let a = el.parentElement; a && a !== d.body; a = a.parentElement) { const o = win.getComputedStyle(a).overflowX; if (o === "hidden" || o === "clip" || o === "auto" || o === "scroll") return true; } return false; };
+    const bad = [];
+    d.querySelectorAll("body *").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.right > vw + 1 || r.left < -1) && !clipped(el) && win.getComputedStyle(el).position !== "fixed") {
+        bad.push(el.tagName.toLowerCase() + "." + String(el.className).slice(0, 50) + " r=" + Math.round(r.right));
+      }
+    });
+    out.textContent = w + "px: scrollWidth " + d.documentElement.scrollWidth + " / " + vw + "\n" + (bad.slice(0, 8).join("\n") || "no overflow");
+  }, 2500);
+});
+</script></body></html>

@@ -1,38 +1,9 @@
 import { useRef } from "react";
 import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "../data/content";
-import { MOTION, gsap, useGSAP } from "../lib/gsap";
+import { MOTION, TOKENS, gsap, useGSAP, useMagnet } from "../lib/gsap";
 import VectorField from "./VectorField";
 import portrait from "../assets/abhi.webp";
-
-const TOKENS = "01<>/{}[]#=+*";
-
-/** Pulls an element a few pixels toward the pointer. */
-function useMagnet(scope) {
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(`${MOTION} and (pointer: fine)`, () => {
-        const els = gsap.utils.toArray("[data-magnet]");
-        const offs = els.map((el) => {
-          const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" });
-          const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" });
-          const move = (e) => {
-            const r = el.getBoundingClientRect();
-            xTo((e.clientX - r.left - r.width / 2) * 0.25);
-            yTo((e.clientY - r.top - r.height / 2) * 0.35);
-          };
-          const leave = () => { xTo(0); yTo(0); };
-          el.addEventListener("pointermove", move);
-          el.addEventListener("pointerleave", leave);
-          return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
-        });
-        return () => offs.forEach((f) => f());
-      });
-    },
-    { scope }
-  );
-}
 
 export default function Intro() {
   const root = useRef(null);

@@ -165,3 +165,34 @@
   .sp-node.lit .sp-num { fill: rgb(var(--accent)); }
   .sp-node.lit .sp-label { fill: rgb(var(--fg)); }
 }
+
+/* Contact card: a light beam runs round the border. Static border when motion is reduced. */
+@property --beam {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@layer components {
+  .beam { position: relative; padding: 1px; isolation: isolate; }
+  .beam::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: conic-gradient(
+      from var(--beam),
+      rgb(var(--line) / 0.08) 0deg,
+      rgb(var(--accent) / 0.9) 40deg,
+      rgb(var(--accent3) / 0.7) 80deg,
+      rgb(var(--line) / 0.08) 130deg,
+      rgb(var(--line) / 0.08) 360deg
+    );
+    animation: beam-spin 7s linear infinite;
+  }
+  .beam > .card { border-color: transparent; background: rgb(var(--surface) / 0.94); }
+}
+@keyframes beam-spin { to { --beam: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .beam::before { animation: none; background: rgb(var(--line) / 0.12); }
+}
