@@ -115,6 +115,8 @@ export default function Intro() {
                 <Download size={16} /> Résumé
               </a>
               <span className="mx-1 hidden h-6 w-px bg-[rgb(var(--line)/0.16)] sm:block" aria-hidden />
+              {/* The profile icons wrap as one group, so a phone never leaves one icon alone on a line. */}
+              <div className="flex items-center gap-3">
               <a href={profile.socials.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label="GitHub">
                 <Github size={17} />
               </a>
@@ -127,6 +129,7 @@ export default function Intro() {
               <a href={`mailto:${profile.email}`} className="icon-btn" aria-label="Email">
                 <Mail size={17} />
               </a>
+              </div>
             </div>
           </div>
 
