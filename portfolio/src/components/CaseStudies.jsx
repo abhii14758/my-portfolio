@@ -207,7 +207,7 @@ export default function CaseStudies() {
   );
 
   return (
-    <section id="work" ref={root} className="relative py-24 sm:py-32">
+    <section id="work" ref={root} className="relative py-16 sm:py-32">
       <div className="container-x">
         <SectionHeader
           eyebrow="Selected work"

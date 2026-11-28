@@ -100,7 +100,7 @@ export function onSpotlightMove(e) {
 
 export function Section({ id, children, className = "" }) {
   return (
-    <section id={id} className={`relative py-24 sm:py-32 ${className}`}>
+    <section id={id} className={`relative py-16 sm:py-32 ${className}`}>
       <div className="container-x">{children}</div>
     </section>
   );

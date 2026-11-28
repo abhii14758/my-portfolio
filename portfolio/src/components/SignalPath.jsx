@@ -91,7 +91,7 @@ export default function SignalPath() {
   );
 
   return (
-    <section id="how" ref={root} className="relative py-24 sm:py-32">
+    <section id="how" ref={root} className="relative py-16 sm:py-32">
       <div className="container-x">
         <SectionHeader
           eyebrow="How it fits together"

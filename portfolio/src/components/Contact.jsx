@@ -52,7 +52,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden py-24 sm:py-32">
+    <section id="contact" ref={root} className="relative overflow-hidden py-16 sm:py-32">
       <div className="grid-bg pointer-events-none absolute inset-0 -z-10 rotate-180" aria-hidden />
       <div className="container-x">
         <div data-ct="card" className="beam rounded-2xl">
@@ -85,7 +85,9 @@ export default function Contact() {
 
             <div data-ct="fade" className="relative mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href={`mailto:${profile.email}`} data-magnet className="btn-primary max-w-full px-6 py-3 text-base">
-                <Mail size={18} className="shrink-0" /> <span className="truncate">{profile.email}</span>
+                <Mail size={18} className="shrink-0" />{" "}
+                <span className="sm:hidden">Email me</span>
+                <span className="hidden truncate sm:inline">{profile.email}</span>
               </a>
               <button type="button" onClick={copy} data-magnet className="btn-ghost px-5 py-3" aria-live="polite">
                 <AnimatePresence mode="wait" initial={false}>
