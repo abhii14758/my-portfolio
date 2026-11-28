@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail, MapPin } from 
 import { profile } from "../data/content";
 import { MOTION, TOKENS, gsap, useGSAP, useMagnet } from "../lib/gsap";
 import VectorField from "./VectorField";
-import portrait from "../assets/abhi.webp";
+import Terminal from "./Terminal";
 
 export default function Intro() {
   const root = useRef(null);
@@ -20,9 +20,7 @@ export default function Intro() {
             scrambleText: { text: profile.name, chars: TOKENS, revealDelay: 0.25, speed: 0.5 },
           }, "-=0.15")
           .from("[data-i='fade']", { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, "-=0.9")
-          .from("[data-i='portrait']", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: "expo.out" }, 0.25)
-          .fromTo("[data-i='scan']", { yPercent: -100, autoAlpha: 1 }, { yPercent: 1000, autoAlpha: 0, duration: 1.6, ease: "power2.inOut" }, 0.9)
-          .from("[data-i='tag']", { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "back.out(2)" }, 1.4);
+          .from("[data-i='terminal']", { y: 28, autoAlpha: 0, duration: 1, ease: "expo.out" }, 0.3);
 
         // "I work on …" cycles through focus areas, decoding each like a token stream.
         const words = profile.focus;
@@ -109,32 +107,9 @@ export default function Intro() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:mr-0">
-            <div className="bbox relative">
-              <div className="bbox-c relative">
-                <span
-                  data-i="tag"
-                  className="absolute -top-9 left-0 z-10 rounded-md bg-accent px-2 py-1 font-mono text-[11px] font-semibold text-accent-fg"
-                >
-                  ai_ml_engineer · 0.99
-                </span>
-                <div data-i="portrait" className="relative overflow-hidden rounded-2xl border hairline bg-elevated">
-                  <img
-                    src={portrait}
-                    alt="Portrait of Abhi Bhimani"
-                    width="720"
-                    height="900"
-                    fetchpriority="high"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                  <div
-                    data-i="scan"
-                    className="pointer-events-none invisible absolute inset-x-0 top-0 h-[10%] bg-gradient-to-b from-transparent via-accent/50 to-transparent"
-                    aria-hidden
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" aria-hidden />
-                </div>
-              </div>
+          <div className="relative mx-auto w-full max-w-[460px] lg:mr-0">
+            <div data-i="terminal">
+              <Terminal />
             </div>
             <p className="mt-5 hidden text-center font-mono text-[11px] text-subtle [@media(pointer:fine)]:block">move your cursor: the field runs a top-k search</p>
           </div>

@@ -196,3 +196,5 @@
 @media (prefers-reduced-motion: reduce) {
   .beam::before { animation: none; background: rgb(var(--line) / 0.12); }
 }
+
+@keyframes blink { 50% { opacity: 0; } }
