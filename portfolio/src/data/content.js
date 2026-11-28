@@ -24,11 +24,11 @@ export const profile = {
   ],
 };
 
-// Short proof points under the hero. Every item is on the résumé.
+// Short proof points under the hero. Every figure was confirmed by Abhi.
 export const proof = [
   { value: "1+ year", label: "Building production GenAI and RAG systems" },
-  { value: "Graph RAG", label: "Data layer for a Govt. of India tender" },
-  { value: "NSE > 0.9", label: "River discharge forecasting at ISRO-SAC" },
+  { value: "2,500+ pages", label: "Per-report document pipeline for a Govt. of India tender" },
+  { value: "NSE 0.9+", label: "Discharge forecasts at ISRO-SAC, up from a 0.70–0.80 baseline" },
   { value: "2 papers", label: "Published, plus an AGU conference poster" },
 ];
 
@@ -38,14 +38,14 @@ export const strengths = [
     icon: "search",
     title: "Retrieval & RAG engineering",
     text: "Search pipelines that find the right context: embeddings, hybrid search, reranking, and the evaluation to choose between them.",
-    proof: ["Built an Azure-native retrieval path for enterprise clients", "Benchmarked and upgraded the production reranker"],
+    proof: ["Azure-native retrieval path, live for multiple enterprise clients", "Reranker upgrade that fixed unanswered detailed questions"],
     link: "retrieval",
   },
   {
     icon: "file",
     title: "Document AI & knowledge graphs",
     text: "Turning huge, messy documents into structured knowledge: OCR, parsing, chunking, ontology-driven extraction and Graph RAG.",
-    proof: ["Own the ETL for 500 to 1,000+ page engineering reports", "Building toward a unified enterprise knowledge graph"],
+    proof: ["Document ETL built for 2,500+ page engineering reports", "Building toward a unified enterprise knowledge graph"],
     link: "parakh",
   },
   {
@@ -59,7 +59,7 @@ export const strengths = [
     icon: "brain",
     title: "Applied ML research",
     text: "Deep learning on real scientific data, with careful evaluation: time-series forecasting, bias correction and transfer learning.",
-    proof: ["NSE > 0.9 on Ganga basin discharge forecasts", "Two published papers on leukemia detection"],
+    proof: ["Raised discharge-forecast NSE from a 0.70–0.80 baseline to above 0.9", "Published work on leukemia detection; 83% test accuracy with Xception"],
     link: "isro",
   },
 ];
@@ -80,8 +80,8 @@ export const caseStudies = [
       "A hybrid retrieval flow: vector and keyword-plus-vector search run in parallel (top 50 each), results are merged and de-duplicated, semantically reranked, and cut at a 0.5 relevance score before they reach the LLM.",
       "Benchmarked the quantized production reranker against full-precision bge-reranker-v2-m3, then switched production to the full model.",
     ],
-    highlight: { value: "3-stage", label: "retrieval: vector, hybrid and semantic reranking" },
-    outcome: "Enterprise clients get an Azure-native path alongside the Milvus core, and the reranker upgrade improved retrieval quality for client-facing chatbots.",
+    highlight: { value: "Live", label: "in production for multiple enterprise clients" },
+    outcome: "The Azure path is now live in production for multiple enterprise clients, alongside the Milvus core. After the reranker upgrade, detailed questions the chatbots previously failed to answer are now answered correctly.",
     stack: ["Azure Blob Storage", "Azure OpenAI", "Azure AI Search", "bge-reranker-v2-m3", "Python", "FastAPI"],
     pipeline: {
       title: "retrieval pipeline",
@@ -128,17 +128,17 @@ export const caseStudies = [
     id: "parakh",
     short: "Documents → knowledge graph",
     org: "Silver Touch Technologies · PARAKH for RITES",
-    title: "Turning 1,000-page engineering reports into a knowledge graph",
+    title: "Turning 2,500-page engineering reports into a knowledge graph",
     summary:
-      "PARAKH is an AI-assisted platform, built for a RITES (Government of India) tender, that appraises Detailed Project Reports for rail, highway, bridge, metro, port and airport projects. These reports often run past 1,000 pages. I co-own the data and knowledge layer, two of a four-person team.",
+      "PARAKH is an AI-assisted platform, built for a RITES (Government of India) tender, that appraises Detailed Project Reports for rail, highway, bridge, metro, port and airport projects. A single report can run past 2,500 pages. I co-own the data and knowledge layer, two of a four-person team.",
     role: "Co-own the data and knowledge layer. I built the document ETL pipeline and am building the knowledge-graph layer with my teammate.",
     built: [
-      "A document ETL pipeline (OCR, parsing, chunking) for scanned, digital and mixed reports of 500 to 1,000+ pages.",
+      "A document ETL pipeline (OCR, parsing, chunking) built for scanned, digital and mixed reports of 2,500+ pages.",
       "Ontology-driven extraction that feeds a graph-based knowledge base.",
       "A multi-branch Graph RAG design that unifies engineering standards, reference books and project reports into one enterprise knowledge graph.",
       "Entity and relationship resolution, conflict resolution and confidence aggregation, so the graph can support AI-assisted, explainable appraisal.",
     ],
-    highlight: { value: "1,000+", label: "pages in a single report, parsed and structured" },
+    highlight: { value: "2,500+", label: "pages per report the pipeline is built to handle" },
     outcome: "A graph-based knowledge layer the appraisal engine can query with Graph RAG, instead of searching raw PDFs.",
     stack: ["Neo4j / Apache AGE", "Qdrant", "Gemma via vLLM", "BGE-Large", "FastAPI", "Next.js", "Kubernetes"],
     stackNote: "Proposed stack for the tender: fully self-hosted, with no external AI APIs.",
@@ -167,8 +167,8 @@ export const caseStudies = [
       "Built time-series forecasting and bias-correction models with LSTM, BiLSTM, Random Forest and GAM.",
       "Built a flood inundation model to visualise the impact of forecast discharge.",
     ],
-    highlight: { value: "NSE > 0.9", label: "Nash–Sutcliffe efficiency on discharge forecasts" },
-    outcome: "Discharge forecasts with NSE above 0.9, plus flood visualisation built on top of them.",
+    highlight: { value: "0.9+", label: "Nash–Sutcliffe efficiency, up from a 0.70–0.80 baseline" },
+    outcome: "Discharge forecasting raised NSE from a 0.70–0.80 baseline to above 0.9, with flood visualisation built on top.",
     stack: ["Python", "LSTM", "BiLSTM", "Random Forest", "GAM"],
     pipeline: {
       title: "forecasting pipeline",
@@ -177,7 +177,7 @@ export const caseStudies = [
         { label: "Prepare", tool: "Alignment", detail: "Satellite rainfall and observed discharge are cleaned and aligned in time." },
         { label: "Correct", tool: "Bias correction", detail: "Bias-correction models reduce systematic error against observed data." },
         { label: "Model", tool: "LSTM · BiLSTM · RF · GAM", detail: "Sequence and classical models are trained and compared." },
-        { label: "Forecast", tool: "NSE > 0.9", detail: "River discharge is forecast and scored with Nash–Sutcliffe efficiency." },
+        { label: "Forecast", tool: "NSE 0.9+", detail: "River discharge is forecast and scored with Nash–Sutcliffe efficiency, up from a 0.70–0.80 baseline." },
         { label: "Visualise", tool: "Flood inundation", detail: "Forecasts drive a flood inundation model for visualisation." },
       ],
     },
@@ -187,14 +187,17 @@ export const caseStudies = [
 export const research = [
   {
     type: "Publication",
+    meta: "2025",
     title: "Advancing Leukemia Detection: Automated Bone Marrow Cell Classification using Transfer Learning",
   },
   {
     type: "Publication",
+    meta: "AIP Conference Proceedings, vol. 3255 · 2025 · co-author · cited by 2",
     title: "A review on Leukemia Cancer detection and classification: Integrating classical approaches to advanced AI techniques",
   },
   {
     type: "Conference poster",
+    meta: "Poster · AGU · Feb 2024",
     title: "AGU Chapman Conference: Remote Sensing of the Water Cycle, Honolulu, Hawaii",
   },
 ];
@@ -203,7 +206,7 @@ export const projects = [
   {
     title: "Bone-Marrow Cell Classification",
     kind: "Deep learning",
-    description: "Transfer learning with ResNet50, DenseNet152 and Xception on a 21-class, 170K-image bone marrow cell dataset.",
+    description: "Transfer learning with ResNet50, DenseNet152 and Xception on a 21-class, 170K-image bone marrow cell dataset. Xception performed best, at 83% test accuracy.",
     stack: ["ResNet50", "DenseNet152", "Xception"],
     repo: "https://github.com/abhii14758/Bone-marrow-classification",
   },
@@ -231,10 +234,11 @@ export const projects = [
 // Skills, each group linked to the case studies where it was used.
 export const toolkit = [
   { group: "GenAI & RAG", items: ["Hybrid & Graph RAG", "Embeddings", "Rerankers", "Prompt engineering", "LLM routing", "Azure OpenAI", "vLLM"], usedIn: ["retrieval", "parakh"] },
-  { group: "Vector & graph databases", items: ["Azure AI Search", "Milvus", "Qdrant", "Neo4j", "Apache AGE", "PostgreSQL / PostGIS"], usedIn: ["retrieval", "parakh"] },
+  { group: "Vector & graph databases", items: ["Azure AI Search", "Milvus", "Qdrant", "Neo4j", "Apache AGE", "PostgreSQL"], usedIn: ["retrieval", "parakh"] },
   { group: "Documents & knowledge graphs", items: ["OCR", "Document parsing", "Chunking", "ETL", "Ontology-driven extraction", "Entity resolution"], usedIn: ["parakh"] },
-  { group: "MLOps & observability", items: ["Prometheus", "Grafana", "Loki", "Tempo", "OpenTelemetry", "Docker", "Kubernetes", "GitLab CI/CD"], usedIn: ["observability"] },
-  { group: "ML & deep learning", items: ["PyTorch", "TensorFlow", "Scikit-learn", "LSTM / BiLSTM", "CNNs", "Transfer learning", "Optuna"], usedIn: ["isro"] },
+  { group: "MLOps & observability", items: ["Prometheus", "Grafana", "Loki", "Tempo", "OpenTelemetry", "Traceloop", "LLM cost tracking"], usedIn: ["observability"] },
+  { group: "Inference & deployment", items: ["vLLM", "Model inference", "LiteLLM", "Hugging Face", "Docker", "Kubernetes", "nginx", "Linux server management", "GitLab CI/CD"], usedIn: ["parakh"] },
+  { group: "ML & deep learning", items: ["PyTorch", "TensorFlow", "Scikit-learn", "LSTM / BiLSTM", "CNNs", "Transfer learning", "Fine-tuning", "Optuna"], usedIn: ["isro"] },
   { group: "Backend & data", items: ["Python", "FastAPI", "Next.js", "SQL", "Pandas", "NumPy"], usedIn: ["retrieval", "parakh"] },
 ];
 

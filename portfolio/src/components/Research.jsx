@@ -27,6 +27,7 @@ export default function Research() {
                 <Icon size={14} /> {r.type}
               </span>
               <p className="mt-3 font-display text-[17px] font-medium leading-snug">{r.title}</p>
+              {r.meta && <p className="mt-auto pt-4 text-xs text-subtle">{r.meta}</p>}
             </motion.li>
           );
         })}
