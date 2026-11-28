@@ -1,7 +1,9 @@
 import { MotionConfig } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import Glance from "./components/Glance";
+import SignalPath from "./components/SignalPath";
 import Expertise from "./components/Expertise";
 import CaseStudies from "./components/CaseStudies";
 import Research from "./components/Research";
@@ -21,8 +23,10 @@ export default function App() {
       </a>
       <Nav />
       <main id="main">
-        <Hero />
+        <Intro />
+        <Glance />
         <Expertise />
+        <SignalPath />
         <CaseStudies />
         <Research />
         <Toolkit />
@@ -31,7 +35,7 @@ export default function App() {
       </main>
       <footer className="border-t hairline">
         <div className="container-x flex flex-col items-center justify-between gap-4 py-8 text-sm text-subtle sm:flex-row">
-          <p>© {new Date().getFullYear()} {profile.name}. Built with React, Tailwind and Framer Motion.</p>
+          <p>© {new Date().getFullYear()} {profile.name}. Built with React, GSAP, Tailwind and Framer Motion.</p>
           <a href="#top" className="group inline-flex items-center gap-1.5 hover:text-fg">
             Back to top <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" />
           </a>

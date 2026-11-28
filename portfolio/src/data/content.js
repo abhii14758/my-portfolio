@@ -15,9 +15,12 @@ export const profile = {
     github: "https://github.com/abhii14758",
     linkedin: "https://www.linkedin.com/in/abhi-bhimani-8b44ab246/",
   },
-  headline: ["I build the retrieval,", "knowledge-graph and", "observability layers", "behind production AI."],
+  greeting: "Hello, I'm",
+  // Cycled in the intro: "I work on …"
+  focus: ["RAG pipelines", "knowledge graphs", "document AI", "LLM observability", "deep-learning research"],
   intro:
-    "At Silver Touch Technologies I ship retrieval pipelines and full-stack observability for a multi-tenant RAG chatbot platform, and own the document ETL and knowledge-graph layer of an AI appraisal platform for a Government of India tender. Before that, I did deep-learning research at ISRO.",
+    "I'm an AI/ML Engineer at Silver Touch Technologies in Ahmedabad. I build retrieval-augmented generation systems, knowledge graphs over very large engineering documents, and the observability that shows how they behave in production. Before that, I spent a year on deep-learning research at ISRO's Space Applications Centre.",
+  facts: ["B.Tech Computer Engineering, CHARUSAT · CGPA 9.07", "2 publications · AGU conference poster"],
   bio: [
     "My work sits in the parts of an AI system that decide whether it holds up: getting messy documents in, finding the right context, and seeing what the system is doing once it's live.",
     "I joined Silver Touch Technologies as an intern in July 2025 and went full-time in November. My research background, at ISRO's Space Applications Centre and in published work on medical imaging, means I care about evaluation, not just demos.",
@@ -59,7 +62,7 @@ export const strengths = [
     icon: "brain",
     title: "Applied ML research",
     text: "Deep learning on real scientific data, with careful evaluation: time-series forecasting, bias correction and transfer learning.",
-    proof: ["Raised discharge-forecast NSE from a 0.70–0.80 baseline to above 0.9", "Published work on leukemia detection; 83% test accuracy with Xception"],
+    proof: ["Raised discharge-forecast NSE from a 0.70–0.80 baseline to above 0.9", "Published work on leukemia detection; Xception best of 8 CNNs at 83% accuracy"],
     link: "isro",
   },
 ];
@@ -187,7 +190,7 @@ export const caseStudies = [
 export const research = [
   {
     type: "Publication",
-    meta: "2025",
+    meta: "Robotics, Automation and Intelligent Computing · Cambridge Scholars Publishing · Aug 2025 · with D. Bangoria",
     title: "Advancing Leukemia Detection: Automated Bone Marrow Cell Classification using Transfer Learning",
   },
   {
@@ -206,7 +209,7 @@ export const projects = [
   {
     title: "Bone-Marrow Cell Classification",
     kind: "Deep learning",
-    description: "Transfer learning with ResNet50, DenseNet152 and Xception on a 21-class, 170K-image bone marrow cell dataset. Xception performed best, at 83% test accuracy.",
+    description: "Transfer learning with ResNet50, DenseNet152 and Xception on a 21-class, 170K-image bone marrow cell dataset. Eight CNN architectures compared; Xception performed best, at 83% accuracy. Published in 2025.",
     stack: ["ResNet50", "DenseNet152", "Xception"],
     repo: "https://github.com/abhii14758/Bone-marrow-classification",
   },
@@ -231,6 +234,58 @@ export const projects = [
   },
 ];
 
+// The scroll story in "How it fits together". caseId points at a case study anchor.
+export const signalPath = [
+  {
+    short: "Ingest",
+    tag: "Document ETL",
+    title: "Reports come in, scanned, digital or mixed.",
+    body: "Detailed Project Reports of 2,500+ pages each go through OCR and parsing, whatever state the PDF is in.",
+    caseId: "parakh",
+    link: "Documents → knowledge graph",
+  },
+  {
+    short: "Chunk",
+    tag: "Idempotent ingestion",
+    title: "Text is split into stable chunks.",
+    body: "Chunk IDs come from an MD5 hash of the content, so re-ingesting an updated document overwrites instead of duplicating.",
+    caseId: "retrieval",
+    link: "Azure retrieval pipeline",
+  },
+  {
+    short: "Index",
+    tag: "Vectors and graph",
+    title: "Chunks become vectors, entities become a graph.",
+    body: "Embeddings go to Azure AI Search and Milvus; entities and relationships are resolved into one knowledge graph.",
+    caseId: "parakh",
+    link: "Documents → knowledge graph",
+  },
+  {
+    short: "Retrieve",
+    tag: "Hybrid search",
+    title: "A question searches two ways at once.",
+    body: "Vector search and keyword-plus-vector search run in parallel, top 50 each, then merge and de-duplicate.",
+    caseId: "retrieval",
+    link: "Azure retrieval pipeline",
+  },
+  {
+    short: "Rerank",
+    tag: "Precision",
+    title: "Only relevant context reaches the LLM.",
+    body: "Semantic reranking with a 0.5 relevance cut-off. Moving to a full-precision reranker got detailed questions answered that used to fail.",
+    caseId: "retrieval",
+    link: "Azure retrieval pipeline",
+  },
+  {
+    short: "Observe",
+    tag: "LLM observability",
+    title: "Every step is traced, timed and costed.",
+    body: "OpenTelemetry and Traceloop feed Prometheus, Loki, Tempo and Grafana, with per-model cost tracking and a 24-hour spend alert.",
+    caseId: "observability",
+    link: "LLM observability",
+  },
+];
+
 // Skills, each group linked to the case studies where it was used.
 export const toolkit = [
   { group: "GenAI & RAG", items: ["Hybrid & Graph RAG", "Embeddings", "Rerankers", "Prompt engineering", "LLM routing", "Azure OpenAI", "vLLM"], usedIn: ["retrieval", "parakh"] },
@@ -251,9 +306,10 @@ export const timeline = [
 
 export const nav = [
   { id: "expertise", label: "Expertise" },
+  { id: "how", label: "Pipeline" },
   { id: "work", label: "Work" },
   { id: "research", label: "Research" },
   { id: "toolkit", label: "Toolkit" },
-  { id: "about", label: "About" },
+  { id: "about", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

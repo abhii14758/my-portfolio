@@ -3,32 +3,35 @@
 @tailwind utilities;
 
 @layer base {
+  /* Ink, sky and amber. Every text colour passes WCAG AA on bg and surface. */
   :root {
-    --bg: 247 248 246;
+    --bg: 248 250 252;
     --surface: 255 255 255;
-    --elevated: 240 242 239;
-    --line: 24 30 28;
-    --fg: 14 19 17;
-    --muted: 74 84 80;
-    --subtle: 118 128 124;
-    --accent: 5 150 105;
+    --elevated: 238 242 247;
+    --line: 15 23 42;
+    --fg: 11 18 32;
+    --muted: 51 65 85;
+    --subtle: 90 104 126;
+    --accent: 3 105 161;
     --accent-fg: 255 255 255;
-    --accent2: 79 70 229;
+    --accent2: 180 83 9;
+    --accent3: 109 40 217;
     --line-alpha: 0.1;
     color-scheme: light;
   }
   .dark {
-    --bg: 9 12 11;
-    --surface: 16 20 19;
-    --elevated: 22 28 26;
-    --line: 220 235 228;
-    --fg: 236 241 238;
-    --muted: 164 176 171;
-    --subtle: 112 124 119;
-    --accent: 52 211 153;
-    --accent-fg: 4 20 14;
-    --accent2: 129 140 248;
-    --line-alpha: 0.09;
+    --bg: 6 9 17;
+    --surface: 13 18 30;
+    --elevated: 21 28 44;
+    --line: 203 213 235;
+    --fg: 237 242 250;
+    --muted: 172 183 202;
+    --subtle: 136 149 171;
+    --accent: 56 189 248;
+    --accent-fg: 3 16 30;
+    --accent2: 251 191 36;
+    --accent3: 167 139 250;
+    --line-alpha: 0.1;
     color-scheme: dark;
   }
 
@@ -94,7 +97,7 @@
     mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 75%);
   }
   .text-gradient {
-    background: linear-gradient(110deg, rgb(var(--accent)) 10%, rgb(var(--accent2)) 90%);
+    background: linear-gradient(110deg, rgb(var(--accent)) 10%, rgb(var(--accent3)) 90%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -111,4 +114,53 @@
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.1), transparent 40%);
   }
   .spotlight:hover::before { opacity: 1; }
+}
+
+@layer components {
+  /* Corner brackets, like a detection box, around the intro portrait. */
+  .bbox::before, .bbox::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-color: rgb(var(--accent));
+    pointer-events: none;
+    z-index: 2;
+  }
+  .bbox::before { top: -10px; left: -10px; border-top-width: 2px; border-left-width: 2px; }
+  .bbox::after { bottom: -10px; right: -10px; border-bottom-width: 2px; border-right-width: 2px; }
+  .bbox-c::before, .bbox-c::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-color: rgb(var(--accent));
+    pointer-events: none;
+    z-index: 2;
+  }
+  .bbox-c::before { top: -10px; right: -10px; border-top-width: 2px; border-right-width: 2px; }
+  .bbox-c::after { bottom: -10px; left: -10px; border-bottom-width: 2px; border-left-width: 2px; }
+
+  /* Signal path: stacked captions while pinned, a plain list otherwise. */
+  .sp-pinned .sp-step {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+  }
+  .sp-pinned .sp-step.on { opacity: 1; transform: none; pointer-events: auto; }
+  .sp-pinned .sp-steps { position: relative; min-height: 15rem; }
+}
+
+@layer components {
+  .sp-node .sp-halo { fill: rgb(var(--accent) / 0); transition: fill 0.4s; }
+  .sp-node .sp-dot { fill: rgb(var(--surface)); stroke: rgb(var(--line) / 0.25); stroke-width: 1.5; transition: stroke 0.4s, fill 0.4s; }
+  .sp-node .sp-num { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: rgb(var(--subtle)); transition: fill 0.4s; }
+  .sp-node .sp-label { font: 500 14px "Space Grotesk Variable", "Inter Variable", sans-serif; fill: rgb(var(--muted)); transition: fill 0.4s; }
+  .sp-node.lit .sp-halo { fill: rgb(var(--accent) / 0.14); }
+  .sp-node.lit .sp-dot { stroke: rgb(var(--accent)); stroke-width: 2; }
+  .sp-node.lit .sp-num { fill: rgb(var(--accent)); }
+  .sp-node.lit .sp-label { fill: rgb(var(--fg)); }
 }

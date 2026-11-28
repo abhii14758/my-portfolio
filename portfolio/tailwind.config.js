@@ -20,6 +20,7 @@ export default {
         accent: "rgb(var(--accent) / <alpha-value>)",
         "accent-fg": "rgb(var(--accent-fg) / <alpha-value>)",
         accent2: "rgb(var(--accent2) / <alpha-value>)",
+        accent3: "rgb(var(--accent3) / <alpha-value>)",
       },
       maxWidth: { content: "72rem" },
       keyframes: {
