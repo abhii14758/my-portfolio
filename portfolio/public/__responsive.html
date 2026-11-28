@@ -4,7 +4,7 @@
 body{margin:0;font:11px ui-monospace,monospace;background:#ddd;display:flex;flex-wrap:wrap;gap:10px;padding:8px;align-items:flex-start}
 .f{display:flex;flex-direction:column;gap:4px}
 .clip{overflow:hidden;border:1px solid #888;background:#fff}
-iframe{border:0;transform-origin:0 0}
+iframe{border:0;transform-origin:0 0;visibility:hidden}
 pre{margin:0;white-space:pre-wrap;background:#fff;padding:3px}
 </style></head><body>
 <script>
@@ -37,6 +37,7 @@ widths.forEach((w) => ys.forEach((y) => {
           const r = el.getBoundingClientRect();
           if (r.width && (r.right > vw + 1 || r.left < -1) && !clipped(el) && win.getComputedStyle(el).position !== "fixed") bad.push(el.tagName.toLowerCase() + "." + String(el.className).slice(0, 40) + " r=" + Math.round(r.right));
         });
+        f.style.visibility = "visible";
         out.textContent = w + "@" + y + " h=" + d.documentElement.scrollHeight + " sw=" + d.documentElement.scrollWidth + "/" + vw + (bad.length ? "\n" + bad.slice(0, 5).join("\n") : " ok");
       }, 2600);
     }, 1200);
