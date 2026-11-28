@@ -74,11 +74,8 @@ export default function Nav() {
         }`}
       >
         <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
-          <a href="#top" className="group flex items-center gap-2.5 font-display text-base font-semibold tracking-tight">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-sm font-bold text-accent-fg transition-transform duration-300 group-hover:rotate-[-6deg]">
-              AB
-            </span>
-            <span className="hidden sm:inline">{profile.name}</span>
+          <a href="#top" className="font-display text-base font-semibold tracking-tight transition-colors hover:text-accent">
+            {profile.name}
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">

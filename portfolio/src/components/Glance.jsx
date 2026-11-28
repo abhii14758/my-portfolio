@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { proof, toolkit } from "../data/content";
 import { MOTION, ScrollTrigger, gsap, useGSAP } from "../lib/gsap";
 
+// Stats sit in a column-reverse flex (dt must come first in the markup); justify-end keeps every number on the same top line.
 // Splits "2,500+ pages" into { pre: "", num: 2500, dec: 0, post: "+ pages" } so it can count up.
 function parse(v) {
   const m = v.match(/^(\D*?)(\d[\d,]*\.?\d*)(.*)$/);
@@ -26,7 +27,7 @@ function Row({ items, dir }) {
           <span
             key={i}
             aria-hidden={i >= items.length || undefined}
-            className="whitespace-nowrap rounded-full border hairline bg-surface/70 px-5 py-2 font-display text-lg font-medium text-muted sm:text-xl"
+            className="whitespace-nowrap rounded-full border hairline bg-surface/70 px-4 py-1.5 font-display text-base font-medium text-muted sm:text-lg"
           >
             {w}
           </span>
@@ -91,7 +92,7 @@ export default function Glance() {
       <div className="container-x">
         <dl data-stats className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border hairline bg-[rgb(var(--line)/var(--line-alpha))] lg:grid-cols-4">
           {proof.map((p) => (
-            <div key={p.label} data-stat className="flex flex-col-reverse gap-2 bg-bg p-5 sm:p-7">
+            <div key={p.label} data-stat className="flex flex-col-reverse justify-end gap-2 bg-bg p-5 sm:p-7">
               <dt className="text-xs leading-snug text-subtle sm:text-sm">{p.label}</dt>
               <dd data-count={p.value} className="whitespace-nowrap font-display text-3xl font-semibold tracking-tight tabular-nums text-fg sm:text-4xl lg:text-[2.1rem] xl:text-4xl">
                 {p.value}
