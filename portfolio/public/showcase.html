@@ -1,0 +1,547 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero Component Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a short header, then a two-column grid of demo cards; each card holds one working component at the size of the photo slot. */
+:root {
+  --bg: #f8fafc; --surface: #ffffff; --elev: #eef2f7; --fg: #0b1220; --muted: #334155; --subtle: #5a687e;
+  --line: rgba(15,23,42,.12); --accent: #0369a1; --accent2: #b45309; --accent3: #6d28d9;
+  /* the demo panels stay dark in both themes, like a real terminal or editor */
+  --p-bg: #0b1120; --p-bar: #131a2b; --p-line: rgba(148,163,184,.16); --p-fg: #e2e8f0; --p-dim: #8a98b0;
+  --p-sky: #38bdf8; --p-amber: #fbbf24; --p-violet: #a78bfa; --p-green: #4ade80; --p-rose: #fb7185;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #060911; --surface: #0d121e; --elev: #151c2c; --fg: #edf2fa; --muted: #acb7ca; --subtle: #8895ab;
+  --line: rgba(203,213,235,.12); --accent: #38bdf8; --accent2: #fbbf24; --accent3: #a78bfa;
+  --p-bg: #070b15; --p-bar: #0f1524; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #060911; --surface: #0d121e; --elev: #151c2c; --fg: #edf2fa; --muted: #acb7ca; --subtle: #8895ab;
+  --line: rgba(203,213,235,.12); --accent: #38bdf8; --accent2: #fbbf24; --accent3: #a78bfa;
+  --p-bg: #070b15; --p-bar: #0f1524; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--f-body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { max-width: 680px; display: grid; gap: 10px; margin-bottom: 36px; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(28px, 4.4vw, 42px)/1.1 var(--f-display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 14px; min-width: 0; align-content: start; }
+.card.fav { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.card-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.card h2 { font: 600 20px/1.25 var(--f-display); margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.card h2 .n { font: 500 13px/1 var(--f-mono); color: var(--accent); }
+.tag { font: 500 11px/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent2); border: 1px solid color-mix(in srgb, var(--accent2) 40%, transparent); padding: 5px 7px; border-radius: 999px; white-space: nowrap; }
+.card p.d { margin: 0; color: var(--muted); font-size: 14px; }
+.btn { font: 500 13px/1 var(--f-body); color: var(--fg); background: var(--elev); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stage { display: flex; justify-content: center; }
+
+/* shared panel chrome */
+.panel { width: 100%; max-width: 440px; height: 440px; background: var(--p-bg); color: var(--p-fg); border-radius: 14px;
+  border: 1px solid var(--p-line); box-shadow: 0 20px 50px -24px rgba(2,8,23,.55); display: flex; flex-direction: column; overflow: hidden;
+  font: 13px/1.6 var(--f-mono); position: relative; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--p-bar); border-bottom: 1px solid var(--p-line); color: var(--p-dim); font-size: 12px; flex: none; }
+.dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: #475569; display: block; }
+.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#4ade80}
+.bar .r { margin-left: auto; }
+.body { flex: 1; overflow: auto; padding: 14px 16px; min-height: 0; }
+.sky{color:var(--p-sky)} .amb{color:var(--p-amber)} .vio{color:var(--p-violet)} .grn{color:var(--p-green)} .dim{color:var(--p-dim)} .ros{color:var(--p-rose)}
+
+/* 1 terminal */
+.term .body { cursor: text; white-space: pre-wrap; word-break: break-word; }
+.term .line { min-height: 1.6em; }
+.term .in { display: flex; gap: 8px; align-items: baseline; }
+.term input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--p-fg); font: inherit; caret-color: var(--p-sky); padding: 0; outline: none; }
+.term input:focus-visible { outline: none; }
+.cur { display: inline-block; width: .6em; height: 1.1em; background: var(--p-sky); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--p-line); background: var(--p-bar); flex: none; }
+.chip { font: 500 12px/1 var(--f-mono); color: var(--p-fg); background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.3); border-radius: 999px; padding: 7px 10px; cursor: pointer; }
+.chip:hover { background: rgba(56,189,248,.18); }
+
+/* 2 editor */
+.tabs { display: flex; background: var(--p-bar); border-bottom: 1px solid var(--p-line); flex: none; font-size: 12px; }
+.tabs span { padding: 9px 14px; color: var(--p-dim); border-right: 1px solid var(--p-line); }
+.tabs span.on { color: var(--p-fg); background: var(--p-bg); box-shadow: inset 0 2px 0 var(--p-sky); }
+.ed { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; white-space: pre; font-size: 12.5px; line-height: 1.7; }
+.ed .ln { color: #3f4b61; text-align: right; user-select: none; }
+.ed code { font: inherit; }
+.k{color:#c084fc}.s{color:#86efac}.f{color:#7dd3fc}.c{color:#64748b;font-style:italic}.b{color:#fbbf24}.dec{color:#f472b6}.num{color:#fb923c}
+.status { display: flex; gap: 14px; padding: 6px 12px; font-size: 11px; color: #dbeafe; background: #075985; flex: none; }
+.status .r { margin-left: auto; }
+
+/* 3 json */
+.req { display: flex; gap: 8px; align-items: center; padding: 10px 12px; background: var(--p-bar); border-bottom: 1px solid var(--p-line); flex: none; flex-wrap: wrap; }
+.method { color: #052e16; background: var(--p-green); font-weight: 600; font-size: 11px; padding: 3px 7px; border-radius: 5px; }
+.url { flex: 1; min-width: 0; color: var(--p-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.send { font: 600 12px/1 var(--f-mono); color: #082f49; background: var(--p-sky); border: 0; border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+.eps { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--p-line); flex: none; flex-wrap: wrap; }
+.ep { font: 500 11.5px/1 var(--f-mono); background: transparent; color: var(--p-dim); border: 1px solid var(--p-line); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+.ep.on { color: var(--p-sky); border-color: rgba(56,189,248,.5); }
+.resmeta { display: flex; gap: 10px; align-items: center; padding: 8px 12px; font-size: 12px; border-bottom: 1px solid var(--p-line); flex: none; color: var(--p-dim); min-height: 34px; }
+.ok { color: #052e16; background: var(--p-green); font-weight: 600; padding: 2px 7px; border-radius: 5px; }
+.json { white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.jk{color:#7dd3fc}.js{color:#86efac}.jn{color:#fb923c}.jp{color:#64748b}
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--p-line); border-top-color: var(--p-sky); border-radius: 50%; animation: sp .7s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg) } }
+
+/* 4 logs */
+.flow { display: flex; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--p-line); flex: none; flex-wrap: wrap; }
+.flow span { font-size: 11px; padding: 4px 7px; border-radius: 5px; color: var(--p-dim); border: 1px solid var(--p-line); transition: all .25s; }
+.flow span.on { color: #082f49; background: var(--p-sky); border-color: var(--p-sky); }
+.logs { font-size: 12px; line-height: 1.55; }
+.log { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; padding: 2px 0; animation: in .3s ease-out; }
+.log .t { color: #475569; }
+.lv { font-weight: 600; } .lv.info { color: var(--p-green); } .lv.debug { color: var(--p-violet); } .lv.warn { color: var(--p-amber); }
+.log .m { min-width: 0; word-break: break-word; }
+@keyframes in { from { opacity: 0; transform: translateY(4px) } }
+.lvl { display: flex; gap: 6px; margin-left: auto; }
+.lvl button { font: 500 11px/1 var(--f-mono); background: transparent; color: var(--p-dim); border: 1px solid var(--p-line); border-radius: 5px; padding: 4px 6px; cursor: pointer; }
+.lvl button[aria-pressed="true"] { color: var(--p-fg); border-color: rgba(148,163,184,.5); }
+
+/* 5 graph */
+.graph canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.ginfo { position: absolute; left: 12px; right: 12px; bottom: 12px; font-size: 12px; background: rgba(15,23,42,.85); border: 1px solid var(--p-line); border-radius: 8px; padding: 8px 10px; color: var(--p-fg); pointer-events: none; }
+
+/* 6 rag */
+.qrow { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--p-line); flex: none; }
+.qrow input { flex: 1; min-width: 0; background: #0f172a; color: var(--p-fg); border: 1px solid var(--p-line); border-radius: 7px; padding: 7px 9px; font: 12.5px var(--f-mono); }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px 0; flex: none; }
+.steps { display: grid; gap: 8px; }
+.step { border: 1px solid var(--p-line); border-radius: 9px; padding: 8px 10px; opacity: .35; transition: opacity .3s, border-color .3s; }
+.step.on { opacity: 1; border-color: rgba(56,189,248,.45); }
+.step h4 { margin: 0 0 4px; font: 600 11.5px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--p-sky); display: flex; justify-content: space-between; gap: 8px; }
+.vec { display: flex; gap: 2px; height: 18px; align-items: end; }
+.vec i { flex: 1; background: var(--p-violet); border-radius: 1px; opacity: .8; }
+.hit { display: grid; grid-template-columns: 38px 1fr; gap: 8px; font-size: 11.5px; padding: 2px 0; }
+.hit.cut { opacity: .4; text-decoration: line-through; }
+.hit b { font-weight: 600; color: var(--p-amber); font-variant-numeric: tabular-nums; }
+.ans { font: 13px/1.55 var(--f-body); color: var(--p-fg); }
+.ans small { display: block; color: var(--p-dim); font: 11px var(--f-mono); margin-top: 4px; }
+
+footer { margin-top: 36px; color: var(--subtle); font-size: 13px; max-width: 680px; }
+@media (max-width: 520px) { .card { padding: 16px; } .panel { height: 420px; } }
+@media (prefers-reduced-motion: reduce) { .cur, .spin { animation: none; } .log { animation: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Portfolio · intro section</span>
+    <h1>Six tech components to replace the photo</h1>
+    <p>Each one runs here at roughly the size of the photo slot, using your site's colours and only facts already on your site. Try them: type, tap, hover or press Replay.</p>
+  </header>
+
+  <div class="grid">
+    <!-- 1 terminal -->
+    <section class="card fav" aria-labelledby="h1t">
+      <div class="card-head"><h2 id="h1t"><span class="n">1</span>Terminal card</h2><span class="tag">your favourite</span></div>
+      <p class="d">Types <code>whoami</code>, <code>cat focus.txt</code> and <code>ls projects/</code>, then waits for visitors. Type <code>help</code>, or tap the chips (that's how it works on phones).</p>
+      <div class="stage"><div class="panel term" id="term">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span>abhi@portfolio: ~</span><span class="r">zsh</span></div>
+        <div class="body" id="tbody" aria-live="polite"></div>
+        <div class="chips" id="tchips"></div>
+      </div></div>
+      <div><button class="btn" id="treplay">Replay</button></div>
+    </section>
+
+    <!-- 2 editor -->
+    <section class="card" aria-labelledby="h2t">
+      <div class="card-head"><h2 id="h2t"><span class="n">2</span>Code editor card</h2></div>
+      <p class="d">An editor tab named <code>abhi.py</code> types out a small class with your role, focus, current work and stack, with syntax colours.</p>
+      <div class="stage"><div class="panel" id="editor">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span>portfolio</span></div>
+        <div class="tabs"><span class="on">abhi.py</span><span>pipeline.py</span></div>
+        <div class="body"><div class="ed" id="ed"></div></div>
+        <div class="status"><span>main</span><span>Python 3.12</span><span class="r" id="edpos">Ln 1, Col 1</span></div>
+      </div></div>
+      <div><button class="btn" id="edreplay">Replay</button></div>
+    </section>
+
+    <!-- 3 json -->
+    <section class="card" aria-labelledby="h3t">
+      <div class="card-head"><h2 id="h3t"><span class="n">3</span>JSON API response</h2></div>
+      <p class="d">A pretend <code>GET /api/abhi</code> call returns your profile as formatted JSON. Visitors can switch endpoints and press Send.</p>
+      <div class="stage"><div class="panel" id="api">
+        <div class="req"><span class="method">GET</span><span class="url" id="apiurl">/api/abhi</span><button class="send" id="apisend">Send</button></div>
+        <div class="eps" id="eps"></div>
+        <div class="resmeta" id="apimeta"></div>
+        <div class="body"><div class="json" id="apiout"></div></div>
+      </div></div>
+    </section>
+
+    <!-- 4 logs -->
+    <section class="card" aria-labelledby="h4t">
+      <div class="card-head"><h2 id="h4t"><span class="n">4</span>Live log stream</h2></div>
+      <p class="d">A log panel streams lines from your pipeline, from parsing a report to a traced answer, with the active stage lit above. The lines are illustrative, like the Grafana panel on your site.</p>
+      <div class="stage"><div class="panel" id="logp">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span>loki · {app="rag-pipeline"}</span>
+          <div class="lvl" role="group" aria-label="Log levels"><button aria-pressed="true" data-l="info">info</button><button aria-pressed="true" data-l="debug">debug</button></div></div>
+        <div class="flow" id="flow"></div>
+        <div class="body"><div class="logs" id="logs"></div></div>
+      </div></div>
+      <div><button class="btn" id="logpause">Pause</button></div>
+    </section>
+
+    <!-- 5 graph -->
+    <section class="card" aria-labelledby="h5t">
+      <div class="card-head"><h2 id="h5t"><span class="n">5</span>Live knowledge graph</h2></div>
+      <p class="d">Your projects and skills drift as a small graph. Hover or tap a node to light up what it connects to, a nod to your Graph RAG work.</p>
+      <div class="stage"><div class="panel graph" id="graphp">
+        <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span>MATCH (abhi)-[*1..2]-(n)</span></div>
+        <div class="body" style="padding:0;position:relative;overflow:hidden"><canvas id="gcv" aria-label="Graph of Abhi's projects and the skills each uses"></canvas>
+          <div class="ginfo" id="ginfo">Hover or tap a node</div></div>
+      </div></div>
+    </section>
+
+    <!-- 6 rag -->
+    <section class="card" aria-labelledby="h6t">
+      <div class="card-head"><h2 id="h6t"><span class="n">6</span>Mini RAG demo</h2></div>
+      <p class="d">A question goes through embed, search, rerank and answer over short facts from your case studies. The scores are a simple word match worked out in the browser, not a real model.</p>
+      <div class="stage"><div class="panel" id="rag">
+        <div class="qrow"><input id="rq" aria-label="Ask a question" placeholder="Ask about Abhi's work"><button class="send" id="rgo">Ask</button></div>
+        <div class="presets" id="rpre"></div>
+        <div class="body"><div class="steps" id="rsteps"></div></div>
+      </div></div>
+    </section>
+  </div>
+
+  <footer>This is a preview only. Your live site keeps the photo until you choose a component and say to publish it.</footer>
+</div>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- 1 terminal ---------- */
+(() => {
+  const body = document.getElementById('tbody'), chipsEl = document.getElementById('tchips');
+  const P = '<span class="grn">abhi@portfolio</span><span class="dim">:</span><span class="sky">~</span><span class="dim">$</span> ';
+  const OUT = {
+    whoami: () => '<span class="amb">Abhi Bhimani</span>\nAI/ML Engineer · Silver Touch Technologies\nAhmedabad, India',
+    focus: () => ['RAG pipelines','knowledge graphs','document AI','LLM observability','deep-learning research'].map(x => '<span class="sky">›</span> ' + x).join('\n'),
+    projects: () => '<span class="sky">azure-retrieval/</span>   <span class="sky">llm-observability/</span>\n<span class="sky">parakh-knowledge-graph/</span>   <span class="sky">isro-forecasting/</span>\n<span class="dim">type: open azure-retrieval</span>',
+    stack: () => '<span class="vio">retrieval</span>  Azure AI Search · Milvus · Qdrant · rerankers\n<span class="vio">graphs</span>     Neo4j · Apache AGE\n<span class="vio">observe</span>    Prometheus · Loki · Tempo · Grafana · OTel\n<span class="vio">ml</span>         PyTorch · TensorFlow · Python · FastAPI',
+    contact: () => 'email     abhibhimani14758@gmail.com\ngithub    github.com/abhii14758\nlinkedin  linkedin.com/in/abhi-bhimani-8b44ab246',
+    education: () => 'B.Tech Computer Engineering, CHARUSAT · CGPA 9.07\n2 publications · AGU conference poster',
+    help: () => '<span class="amb">commands</span>\n  whoami      who I am\n  focus       what I work on\n  projects    case studies\n  open &lt;name&gt; jump to a case study\n  stack       tools I use\n  education   degree and papers\n  contact     how to reach me\n  clear       clear the screen',
+  };
+  const ALIAS = { 'cat focus.txt': 'focus', 'ls projects/': 'projects', 'ls projects': 'projects', 'ls': 'projects', 'cat stack.txt': 'stack' };
+  const PROJ = { 'azure-retrieval': 'Azure retrieval pipeline', 'llm-observability': 'LLM observability', 'parakh-knowledge-graph': 'Documents → knowledge graph', 'isro-forecasting': 'Discharge forecasting' };
+  let input, busy = false, hist = [], hi = 0;
+  const line = html => { const d = document.createElement('div'); d.className = 'line'; d.innerHTML = html; body.insertBefore(d, input?.parentElement || null); body.scrollTop = body.scrollHeight; return d; };
+  function run(raw) {
+    const cmd = raw.trim(); if (!cmd) return;
+    const key = ALIAS[cmd] || cmd.split(/\s+/)[0];
+    if (key === 'clear') { body.querySelectorAll('.line').forEach(n => n.remove()); return; }
+    if (key === 'open' || key === 'cd') {
+      const name = (cmd.split(/\s+/)[1] || '').replace(/^projects\//, '').replace(/\/$/, '');
+      if (PROJ[name]) return line('<span class="grn">→</span> on the site, this scrolls to <span class="amb">' + PROJ[name] + '</span>');
+      return line('usage: open ' + Object.keys(PROJ).join(' | '));
+    }
+    if (cmd === 'sudo hire abhi') return line('<span class="grn">permission granted.</span> run <span class="sky">contact</span>');
+    if (OUT[key]) return line(OUT[key]());
+    line('<span class="ros">command not found:</span> ' + esc(key) + '. try <span class="sky">help</span>');
+  }
+  async function typeCmd(cmd) {
+    const d = line(P); const span = document.createElement('span'); d.appendChild(span);
+    const c = document.createElement('span'); c.className = 'cur'; d.appendChild(c);
+    for (const ch of cmd) { span.textContent += ch; await sleep(45 + Math.random() * 45); }
+    await sleep(250); c.remove(); run(cmd); await sleep(450);
+  }
+  function makeInput() {
+    const wrapper = document.createElement('div'); wrapper.className = 'line in';
+    wrapper.innerHTML = '<span>' + P + '</span>';
+    input = document.createElement('input'); input.id = 'tin'; input.setAttribute('aria-label', 'Terminal command'); input.autocomplete = 'off'; input.spellcheck = false;
+    wrapper.appendChild(input); body.appendChild(wrapper);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { const v = input.value; line(P + esc(v)); if (v.trim()) hist.push(v); hi = hist.length; input.value = ''; run(v); }
+      else if (e.key === 'ArrowUp' && hist.length) { hi = Math.max(0, hi - 1); input.value = hist[hi]; e.preventDefault(); }
+      else if (e.key === 'ArrowDown' && hist.length) { hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
+    });
+  }
+  ['help','projects','stack','contact','open azure-retrieval','clear'].forEach(c => {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = c;
+    b.onclick = () => { if (busy) return; line(P + esc(c)); run(c); }; chipsEl.appendChild(b);
+  });
+  body.addEventListener('click', () => { if (!busy && input && matchMedia('(hover: hover)').matches) input.focus({ preventScroll: true }); });
+  async function play() {
+    if (busy) return; busy = true; body.innerHTML = ''; input = null;
+    line('<span class="dim">Last login: from your browser · type help</span>');
+    for (const c of ['whoami', 'cat focus.txt', 'ls projects/']) await typeCmd(c);
+    makeInput(); busy = false;
+  }
+  document.getElementById('treplay').onclick = play;
+  play();
+})();
+
+/* ---------- 2 editor ---------- */
+(() => {
+  const SRC = `from dataclasses import dataclass, field
+
+@dataclass
+class Abhi:
+    """AI/ML Engineer, Ahmedabad."""
+    company: str = "Silver Touch Technologies"
+    focus: list = field(default_factory=lambda: [
+        "RAG pipelines",
+        "knowledge graphs",
+        "document AI",
+        "LLM observability",
+    ])
+
+    def now(self) -> str:
+        # building toward one enterprise KG
+        return "Graph RAG over 2,500+ page reports"
+
+    def stack(self) -> list[str]:
+        return ["Azure AI Search", "Milvus",
+                "Neo4j", "Grafana", "PyTorch"]
+
+    def research(self) -> dict:
+        return {"isro_nse": "0.9+", "papers": 2}`;
+  const KW = /^(from|import|class|def|return|lambda|self|None|True|False)\b/;
+  function tokens(src) {
+    const out = []; let i = 0;
+    const push = (t, c) => out.push([t, c]);
+    while (i < src.length) {
+      const r = src.slice(i);
+      let m;
+      if ((m = r.match(/^"""[\s\S]*?"""/)) || (m = r.match(/^"[^"\n]*"/))) push(m[0], 's');
+      else if ((m = r.match(/^#[^\n]*/))) push(m[0], 'c');
+      else if ((m = r.match(/^@\w+/))) push(m[0], 'dec');
+      else if ((m = r.match(/^\d+(\.\d+)?/))) push(m[0], 'num');
+      else if ((m = r.match(KW))) push(m[0], 'k');
+      else if ((m = r.match(/^(str|list|dict|field)\b/))) push(m[0], 'b');
+      else if ((m = r.match(/^\w+(?=\()/))) push(m[0], 'f');
+      else if ((m = r.match(/^\w+/))) push(m[0], '');
+      else { m = [r[0]]; push(r[0], ''); }
+      i += m[0].length;
+    }
+    return out;
+  }
+  const ed = document.getElementById('ed'), pos = document.getElementById('edpos');
+  let run = 0;
+  async function play() {
+    const id = ++run; ed.innerHTML = '';
+    const toks = tokens(SRC);
+    let ln = 1, col = 1;
+    const newLine = () => { const n = document.createElement('span'); n.className = 'ln'; n.textContent = ln; const c = document.createElement('code'); ed.append(n, c); return c; };
+    let code = newLine();
+    const cur = document.createElement('span'); cur.className = 'cur';
+    for (const [t, cls] of toks) {
+      let span = document.createElement('span'); if (cls) span.className = cls; code.append(span, cur);
+      for (const ch of t) {
+        if (id !== run) return;
+        if (ch === '\n') { ln++; col = 1; code = newLine(); span = document.createElement('span'); if (cls) span.className = cls; code.append(span, cur); continue; }
+        span.textContent += ch; col++;
+        if (!RM && ch !== ' ') await sleep(14 + Math.random() * 22);
+      }
+      pos.textContent = `Ln ${ln}, Col ${col}`;
+    }
+  }
+  document.getElementById('edreplay').onclick = play;
+  play();
+})();
+
+/* ---------- 3 json ---------- */
+(() => {
+  const EP = {
+    '/api/abhi': { name: 'Abhi Bhimani', role: 'AI/ML Engineer', company: 'Silver Touch Technologies', location: 'Ahmedabad, India',
+      focus: ['RAG pipelines', 'knowledge graphs', 'document AI', 'LLM observability'],
+      highlights: { pages_per_report: '2,500+', isro_forecast_nse: '0.9+', publications: 2 },
+      education: 'B.Tech Computer Engineering, CHARUSAT', cgpa: 9.07, open_to_talk: true },
+    '/api/abhi/projects': [
+      { id: 'azure-retrieval', status: 'live', note: 'multiple enterprise clients' },
+      { id: 'llm-observability', stack: ['Prometheus', 'Loki', 'Tempo', 'Grafana'] },
+      { id: 'parakh-knowledge-graph', pages_per_report: '2,500+' },
+      { id: 'isro-forecasting', nse: '0.9+', baseline: '0.70-0.80' } ],
+    '/api/abhi/stack': { retrieval: ['Azure AI Search', 'Milvus', 'Qdrant', 'bge-reranker-v2-m3'], graphs: ['Neo4j', 'Apache AGE'],
+      observability: ['OpenTelemetry', 'Prometheus', 'Loki', 'Tempo', 'Grafana'], ml: ['PyTorch', 'TensorFlow', 'Scikit-learn'] },
+  };
+  const url = document.getElementById('apiurl'), meta = document.getElementById('apimeta'), out = document.getElementById('apiout'), eps = document.getElementById('eps');
+  let cur = '/api/abhi', run = 0;
+  Object.keys(EP).forEach(k => { const b = document.createElement('button'); b.className = 'ep'; b.textContent = k.replace('/api', ''); b.dataset.k = k;
+    b.onclick = () => { cur = k; send(); }; eps.appendChild(b); });
+  const hl = s => esc(s).replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)|([{}\[\],])/g,
+    (m, str, colon, kw, num, p) => str ? (colon ? `<span class="jk">${str}</span><span class="jp">${colon}</span>` : `<span class="js">${str}</span>`) : kw ? `<span class="jn">${kw}</span>` : num ? `<span class="jn">${num}</span>` : `<span class="jp">${p}</span>`);
+  async function send() {
+    const id = ++run; url.textContent = cur;
+    eps.querySelectorAll('.ep').forEach(b => b.classList.toggle('on', b.dataset.k === cur));
+    meta.innerHTML = '<span class="spin"></span><span>sending…</span>'; out.innerHTML = '';
+    await sleep(550); if (id !== run) return;
+    meta.innerHTML = '<span class="ok">200 OK</span><span>application/json</span>';
+    const lines = JSON.stringify(EP[cur], null, 2).split('\n');
+    for (const l of lines) { if (id !== run) return; const d = document.createElement('div'); d.innerHTML = hl(l) || '&nbsp;'; out.appendChild(d); await sleep(45); }
+  }
+  document.getElementById('apisend').onclick = send;
+  send();
+})();
+
+/* ---------- 4 logs ---------- */
+(() => {
+  const STAGES = ['ingest', 'chunk', 'index', 'retrieve', 'rerank', 'answer', 'observe'];
+  const L = [
+    ['info', 0, 'ingest', 'received DPR.pdf · mixed scanned + digital pages'],
+    ['info', 0, 'parse', 'OCR + layout parsing · 2,500+ pages'],
+    ['debug', 1, 'chunk', 'chunk_id = md5(content) · re-ingest overwrites'],
+    ['info', 2, 'embed', 'text-embedding-3-large · batch=16'],
+    ['info', 2, 'index', 'upsert → Azure AI Search · batch=100'],
+    ['debug', 2, 'graph', 'entities resolved by provenance + confidence'],
+    ['info', 3, 'query', 'new question from chat widget'],
+    ['info', 3, 'search', 'vector top_k=50 ∥ hybrid top_k=50'],
+    ['debug', 3, 'merge', 'results merged + de-duplicated'],
+    ['info', 4, 'rerank', 'semantic ranker · drop score < 0.5'],
+    ['info', 5, 'llm', 'grounded answer returned'],
+    ['debug', 6, 'otel', 'span exported → Tempo'],
+    ['info', 6, 'metrics', 'tokens + cost per model → Prometheus'],
+    ['debug', 6, 'alert', '24h spend alert rule evaluated'],
+  ];
+  const flow = document.getElementById('flow'), logs = document.getElementById('logs'), box = logs.parentElement;
+  STAGES.forEach(s => { const e = document.createElement('span'); e.textContent = s; flow.appendChild(e); });
+  const show = { info: true, debug: true };
+  document.querySelectorAll('#logp .lvl button').forEach(b => b.onclick = () => {
+    const l = b.dataset.l; show[l] = !show[l]; b.setAttribute('aria-pressed', show[l]);
+    logs.querySelectorAll('.log').forEach(r => r.hidden = !show[r.dataset.l]);
+  });
+  let i = 0, paused = false;
+  function tick() {
+    if (paused) return;
+    const [lv, st, tag, msg] = L[i % L.length]; i++;
+    [...flow.children].forEach((e, k) => e.classList.toggle('on', k === st));
+    const t = new Date().toTimeString().slice(0, 8);
+    const r = document.createElement('div'); r.className = 'log'; r.dataset.l = lv; r.hidden = !show[lv];
+    r.innerHTML = `<span class="t">${t}</span><span class="lv ${lv}">${lv.toUpperCase().padEnd(5)}</span><span class="m"><span class="amb">${tag}</span> ${esc(msg)}</span>`;
+    logs.appendChild(r); while (logs.children.length > 60) logs.firstChild.remove();
+    box.scrollTop = box.scrollHeight;
+  }
+  for (let k = 0; k < 6; k++) tick();
+  setInterval(tick, RM ? 2500 : 900);
+  const pb = document.getElementById('logpause');
+  pb.onclick = () => { paused = !paused; pb.textContent = paused ? 'Resume' : 'Pause'; };
+})();
+
+/* ---------- 5 graph ---------- */
+(() => {
+  const cv = document.getElementById('gcv'), info = document.getElementById('ginfo'), ctx = cv.getContext('2d');
+  const N = [
+    ['abhi', 'Abhi', 'me'],
+    ['azure', 'Azure retrieval', 'proj'], ['obs', 'LLM observability', 'proj'], ['parakh', 'PARAKH KG', 'proj'], ['isro', 'ISRO forecasting', 'proj'], ['bm', 'Bone-marrow paper', 'proj'],
+    ['hrag', 'Hybrid RAG', 'sk'], ['rr', 'Rerankers', 'sk'], ['ais', 'Azure AI Search', 'sk'], ['milvus', 'Milvus', 'sk'], ['neo', 'Neo4j', 'sk'], ['ocr', 'OCR', 'sk'],
+    ['er', 'Entity resolution', 'sk'], ['prom', 'Prometheus', 'sk'], ['graf', 'Grafana', 'sk'], ['otel', 'OpenTelemetry', 'sk'], ['lstm', 'LSTM', 'sk'],
+    ['tl', 'Transfer learning', 'sk'], ['torch', 'PyTorch', 'sk'], ['py', 'Python', 'sk'], ['grag', 'Graph RAG', 'sk'],
+  ];
+  const E = [['abhi','azure'],['abhi','obs'],['abhi','parakh'],['abhi','isro'],['abhi','bm'],
+    ['azure','hrag'],['azure','rr'],['azure','ais'],['azure','py'],['obs','prom'],['obs','graf'],['obs','otel'],['obs','milvus'],
+    ['parakh','ocr'],['parakh','er'],['parakh','neo'],['parakh','grag'],['parakh','milvus'],['isro','lstm'],['isro','py'],['isro','torch'],
+    ['bm','tl'],['bm','torch']];
+  const idx = Object.fromEntries(N.map((n, i) => [n[0], i]));
+  const nodes = N.map(([id, label, kind], i) => ({ id, label, kind, x: Math.cos(i) * 80, y: Math.sin(i * 1.7) * 80, vx: 0, vy: 0 }));
+  const edges = E.map(([a, b]) => [idx[a], idx[b]]);
+  const nb = nodes.map(() => new Set()); edges.forEach(([a, b]) => { nb[a].add(b); nb[b].add(a); });
+  let W = 0, H = 0, hover = -1, pinned = -1, dpr = 1;
+  function size() { const r = cv.getBoundingClientRect(); dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; }
+  new ResizeObserver(size).observe(cv); size();
+  const col = { me: '#fbbf24', proj: '#38bdf8', sk: '#a78bfa' };
+  function step() {
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + .01, f = 900 / d2;
+      const d = Math.sqrt(d2); a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
+    }
+    edges.forEach(([i, j]) => { const a = nodes[i], b = nodes[j]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const L = (a.kind === 'me' || b.kind === 'me') ? 95 : 62, f = (d - L) * .02; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f; });
+    const t = performance.now() / 1000;
+    nodes.forEach((n, i) => {
+      if (n.kind === 'me') { n.x *= .8; n.y *= .8; n.vx = n.vy = 0; return; }
+      if (!RM) { n.vx += Math.sin(t * .7 + i) * .05; n.vy += Math.cos(t * .6 + i * 1.3) * .05; }
+      n.vx -= n.x * .004; n.vy -= n.y * .004; n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
+      const mx = W / 2 - 30, my = H / 2 - 24; n.x = Math.max(-mx, Math.min(mx, n.x)); n.y = Math.max(-my, Math.min(my, n.y));
+    });
+  }
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.save(); ctx.translate(W / 2, H / 2 - 18);
+    const focus = pinned >= 0 ? pinned : hover;
+    const lit = i => focus < 0 || i === focus || nb[focus].has(i);
+    edges.forEach(([i, j]) => { const on = focus >= 0 && (i === focus || j === focus);
+      ctx.strokeStyle = on ? 'rgba(56,189,248,.9)' : (focus >= 0 ? 'rgba(148,163,184,.08)' : 'rgba(148,163,184,.25)'); ctx.lineWidth = on ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke(); });
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    nodes.forEach((n, i) => { const r = n.kind === 'me' ? 9 : n.kind === 'proj' ? 6.5 : 4.5;
+      ctx.globalAlpha = lit(i) ? 1 : .2; ctx.fillStyle = col[n.kind];
+      if (i === focus) { ctx.beginPath(); ctx.arc(n.x, n.y, r + 6, 0, 7); ctx.fillStyle = 'rgba(56,189,248,.18)'; ctx.fill(); ctx.fillStyle = col[n.kind]; }
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fill();
+      if (n.kind !== 'sk' || (focus >= 0 && lit(i))) { ctx.fillStyle = '#e2e8f0'; ctx.fillText(n.label, n.x, n.y - r - 5); }
+    });
+    ctx.globalAlpha = 1; ctx.restore();
+  }
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  for (let k = 0; k < 300; k++) step();
+  loop();
+  function pick(e) { const r = cv.getBoundingClientRect(); const x = e.clientX - r.left - W / 2, y = e.clientY - r.top - (H / 2 - 18);
+    let best = -1, bd = 22; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); return best; }
+  function describe(i) { if (i < 0) { info.textContent = 'Hover or tap a node'; return; }
+    const n = nodes[i]; const names = [...nb[i]].map(j => nodes[j].label).join(', ');
+    info.innerHTML = `<span class="${n.kind === 'sk' ? 'vio' : n.kind === 'me' ? 'amb' : 'sky'}">${esc(n.label)}</span> → ${esc(names)}`; }
+  cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { hover = pick(e); if (pinned < 0) describe(hover); } });
+  cv.addEventListener('pointerleave', () => { hover = -1; if (pinned < 0) describe(-1); });
+  cv.addEventListener('pointerdown', e => { const i = pick(e); pinned = (i === pinned) ? -1 : i; describe(pinned >= 0 ? pinned : -1); });
+})();
+
+/* ---------- 6 rag ---------- */
+(() => {
+  const DOCS = [
+    ['Azure retrieval', 'Chunk IDs come from an MD5 hash of the content, so re-ingesting an updated document overwrites instead of duplicating.'],
+    ['Azure retrieval', 'Vector and keyword-plus-vector queries run in parallel, top 50 each; results are merged and de-duplicated.'],
+    ['Azure retrieval', 'Azure semantic reranking orders the results, and anything under a 0.5 score is cut before it reaches the LLM.'],
+    ['Azure retrieval', 'The quantized production reranker was benchmarked against full-precision bge-reranker-v2-m3, and production switched to the full model, so detailed questions get answered.'],
+    ['Azure retrieval', 'Chunks are embedded with Azure OpenAI text-embedding-3-large in batches of 16 and upserted into Azure AI Search in batches of 100.'],
+    ['PARAKH', 'Detailed Project Reports of 2,500+ pages go through OCR and parsing, whether the PDF is scanned, digital or mixed.'],
+    ['PARAKH', 'Entities and relationships are extracted to match the engineering ontology, and duplicates are merged using provenance and confidence into one knowledge graph.'],
+    ['Observability', 'OpenTelemetry and Traceloop feed Prometheus, Loki, Tempo and Grafana, with per-model cost tracking and a 24-hour spend alert.'],
+    ['ISRO', 'At ISRO\'s Space Applications Centre, river discharge forecasts on the Ganga basin reached NSE above 0.9, up from a 0.70-0.80 baseline, using LSTM and BiLSTM models with bias correction.'],
+    ['Research', 'A transfer-learning study on a 21-class bone marrow cell dataset compared 8 CNNs; Xception performed best at 83% accuracy.'],
+  ];
+  const STOP = new Set('a an the of to in on and or is are was were what how why does do did you your abhi his he for with about by from into at it its that this which who'.split(' '));
+  const SYN = { duplicate: 'duplicat', reingest: 'ingest', rerank: 'rerank', reranker: 'rerank', reranking: 'rerank', forecast: 'forecast', graph: 'graph', kg: 'graph', monitor: 'observ', monitoring: 'observ', observability: 'observ', cost: 'cost', search: 'search', embed: 'embed', embedding: 'embed', isro: 'isro', pdf: 'pdf', ocr: 'ocr', accuracy: 'accuracy', leukemia: 'marrow', cancer: 'marrow' };
+  const toks = s => s.toLowerCase().replace(/[^a-z0-9.\s-]/g, ' ').split(/[\s-]+/).filter(w => w && !STOP.has(w)).map(w => SYN[w] || w.slice(0, 6));
+  const DT = DOCS.map(d => new Set(toks(d[1] + ' ' + d[0])));
+  const steps = document.getElementById('rsteps'), q = document.getElementById('rq'), pre = document.getElementById('rpre');
+  ['How is re-ingestion handled?', 'What does the reranker do?', 'How was ISRO forecasting scored?', 'How is the LLM monitored?'].forEach(t => {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.onclick = () => { q.value = t; ask(); }; pre.appendChild(b); });
+  let run = 0;
+  const box = (title, right, html) => { const s = document.createElement('div'); s.className = 'step'; s.innerHTML = `<h4><span>${title}</span><span class="dim">${right}</span></h4>${html}`; steps.appendChild(s); return s; };
+  async function ask() {
+    const id = ++run, text = q.value.trim() || 'What does the reranker do?'; q.value = text; steps.innerHTML = '';
+    const qt = toks(text);
+    const s1 = box('1 · embed', 'toy vector', '<div class="vec">' + Array.from({ length: 32 }, (_, i) => { let h = 0; for (const c of text + i) h = (h * 31 + c.charCodeAt(0)) % 997; return `<i style="height:${15 + h % 85}%"></i>`; }).join('') + '</div>');
+    const s2 = box('2 · search', 'top 4 of 10', ''); const s3 = box('3 · rerank', 'cut < 0.5', ''); const s4 = box('4 · answer', '', '');
+    s1.classList.add('on'); await sleep(600); if (id !== run) return;
+    const scored = DOCS.map((d, i) => { const hits = qt.filter(w => [...DT[i]].some(x => x.startsWith(w) || w.startsWith(x))).length;
+      return { i, s: hits / Math.sqrt(Math.max(1, qt.length) * 4) }; }).sort((a, b) => b.s - a.s).slice(0, 4);
+    const max = scored[0].s || 1;
+    s2.innerHTML += scored.map(h => `<div class="hit"><b>${h.s.toFixed(2)}</b><span>${esc(DOCS[h.i][1].slice(0, 70))}…</span></div>`).join('');
+    s2.classList.add('on'); await sleep(800); if (id !== run) return;
+    const rr = scored.map(h => ({ ...h, r: h.s === 0 ? 0 : Math.min(.98, .25 + .73 * h.s / max) })).sort((a, b) => b.r - a.r);
+    s3.innerHTML += rr.map(h => `<div class="hit ${h.r < .5 ? 'cut' : ''}"><b>${h.r.toFixed(2)}</b><span>${esc(DOCS[h.i][0])}</span></div>`).join('');
+    s3.classList.add('on'); await sleep(800); if (id !== run) return;
+    const keep = rr.filter(h => h.r >= .5);
+    s4.innerHTML += keep.length ? `<div class="ans">${esc(DOCS[keep[0].i][1])}<small>source: ${esc(DOCS[keep[0].i][0])} case study${keep.length > 1 ? ' · +' + (keep.length - 1) + ' more chunk' + (keep.length > 2 ? 's' : '') : ''}</small></div>`
+      : '<div class="ans">Nothing cleared the 0.5 cut, so the model would say it does not know.<small>no context passed</small></div>';
+    s4.classList.add('on'); steps.parentElement.scrollTop = steps.parentElement.scrollHeight;
+  }
+  document.getElementById('rgo').onclick = ask;
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+  ask();
+})();
+</script>
+
+</html>
