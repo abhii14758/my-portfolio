@@ -52,6 +52,17 @@ export default function Research() {
                 <div className="mt-auto pt-4">
                   <span data-cite className="mb-3 block h-px w-12 bg-gradient-to-r from-accent to-accent3" aria-hidden />
                   <p className="text-xs leading-relaxed text-subtle">{r.meta}</p>
+                  {r.scholar && (
+                    <a
+                      href={r.scholar}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+                    >
+                      View on Google Scholar
+                      <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  )}
                 </div>
               )}
             </li>

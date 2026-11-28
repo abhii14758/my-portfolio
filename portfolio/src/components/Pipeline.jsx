@@ -65,6 +65,9 @@ export default function Pipeline({ pipeline }) {
                       animate={{ scaleY: done || reduce ? 1 : on ? 0.5 : 0 }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
                     />
+                    {on && !reduce && (
+                      <span key={current} className="flow-down absolute -left-[2px] h-[5px] w-[5px] rounded-full bg-accent shadow-[0_0_8px_rgb(var(--accent))]" />
+                    )}
                   </span>
                 )}
                 <button
@@ -80,6 +83,7 @@ export default function Pipeline({ pipeline }) {
                   }}
                   aria-label={`${s.label}: ${s.tool}. ${s.detail}`}
                 >
+                  {on && !reduce && <span className="ping-ring pointer-events-none absolute inset-0 rounded-full border border-accent" aria-hidden />}
                   {String(i + 1).padStart(2, "0")}
                 </button>
                 <div className={`min-w-0 flex-1 rounded-xl border px-4 py-3 transition-all duration-300 ${on ? "border-accent/30 bg-accent/[0.06]" : "border-transparent"}`}>

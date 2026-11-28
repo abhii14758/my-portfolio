@@ -30,6 +30,21 @@ export default function Intro() {
           cycle.to("[data-i='focus']", { duration: 0.9, scrambleText: { text: next, chars: TOKENS, speed: 0.6 } }, "+=1.9");
         });
 
+        // The greeting deletes and retypes itself every few seconds, like a prompt being re-run.
+        const greet = root.current.querySelector("[data-i='greet']");
+        const full = profile.greeting;
+        const typed = { n: full.length };
+        const show = () => { greet.textContent = full.slice(0, Math.round(typed.n)); };
+        gsap.timeline({ repeat: -1, repeatDelay: 6, delay: 5 })
+          .to(typed, { n: 0, duration: 0.45, ease: "none", onUpdate: show })
+          .to(typed, { n: full.length, duration: 0.9, ease: "none", onUpdate: show }, "+=0.5");
+
+        // Every so often the name briefly re-decodes, a small glitch that keeps the hero alive.
+        gsap.timeline({ repeat: -1, repeatDelay: 7.5, delay: 7 }).to("[data-i='name']", {
+          duration: 0.7,
+          scrambleText: { text: profile.name, chars: TOKENS, speed: 1, revealDelay: 0.1 },
+        });
+
         // The intro text drifts and fades a little as you scroll past it. The terminal stays solid, since people use it.
         gsap.to("[data-i='content']", {
           yPercent: -8, autoAlpha: 0.35, ease: "none",
@@ -54,7 +69,12 @@ export default function Intro() {
         <div className="grid items-center gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           <div data-i="content">
             <p data-i="hello" className="font-mono text-sm text-accent">
-              <span aria-hidden>&gt; </span>{profile.greeting}
+              <span className="sr-only">{profile.greeting}</span>
+              <span aria-hidden>
+                <span className="caret-blink">&gt;</span>{" "}
+                <span data-i="greet">{profile.greeting}</span>
+                <span className="caret-blink ml-1 inline-block h-[1em] w-[0.55em] translate-y-[2px] bg-accent" />
+              </span>
             </p>
             <h1 className="mt-3 font-display text-[3.2rem] font-semibold leading-[0.95] tracking-tight sm:text-7xl xl:text-[5.5rem]">
               <span className="sr-only">{profile.name}</span>
@@ -74,7 +94,7 @@ export default function Intro() {
               <span className="sr-only">{profile.focus.join(", ")}</span>
               {/* On phones the rotating phrase gets its own line, so a long phrase never pushes the text below it around. */}
               <span className="block whitespace-nowrap sm:inline">
-                <span data-i="focus" aria-hidden className="text-gradient">{profile.focus[0]}</span>
+                <span data-i="focus" aria-hidden className="text-gradient text-shimmer">{profile.focus[0]}</span>
                 <span aria-hidden className="ml-0.5 inline-block w-[0.5ch] animate-pulse-dot text-accent2">_</span>
               </span>
             </p>

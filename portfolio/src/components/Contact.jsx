@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Github, GraduationCap, Linkedin, Mail } from "lucide-react";
 import { profile } from "../data/content";
 import { MOTION, TOKENS, gsap, useGSAP, useMagnet } from "../lib/gsap";
 import { Words } from "./ui";
@@ -48,7 +48,7 @@ export default function Contact() {
   const links = [
     { href: profile.socials.linkedin, label: "LinkedIn", icon: Linkedin, external: true },
     { href: profile.socials.github, label: "GitHub", icon: Github, external: true },
-    { href: profile.phoneHref, label: profile.phone, icon: Phone },
+    { href: profile.socials.scholar, label: "Google Scholar", icon: GraduationCap, external: true },
   ];
 
   return (
@@ -75,7 +75,7 @@ export default function Contact() {
               <span className="sr-only">intelligent.</span>
               <span aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-top -mb-[0.12em]">
                 <span data-w className="inline-block">
-                  <span data-ct="hot" className="text-gradient">intelligent</span>.
+                  <span data-ct="hot" className="text-gradient text-shimmer">intelligent</span>.
                 </span>
               </span>
             </h2>

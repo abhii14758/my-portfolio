@@ -139,7 +139,7 @@ export default function SignalPath() {
                   <stop offset="100%" stopColor="rgb(var(--accent2))" stopOpacity="0" />
                 </radialGradient>
               </defs>
-              <path d={D} fill="none" stroke="rgb(var(--line) / 0.14)" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
+              <path d={D} fill="none" stroke="rgb(var(--line) / 0.14)" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" className="dash-flow" />
               <path data-track d={D} fill="none" stroke="none" />
               <path data-fill d={D} fill="none" stroke="url(#sp-grad)" strokeWidth="3" strokeLinecap="round" />
               {P.map(([x, y], i) => (

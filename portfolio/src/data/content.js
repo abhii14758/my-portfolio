@@ -8,12 +8,11 @@ export const profile = {
   company: "Silver Touch Technologies",
   location: "Ahmedabad, India",
   email: "abhibhimani14758@gmail.com",
-  phone: "+91 75728 43778",
-  phoneHref: "tel:+917572843778",
   resume: "Abhi_Bhimani_Resume.pdf",
   socials: {
     github: "https://github.com/abhii14758",
     linkedin: "https://www.linkedin.com/in/abhi-bhimani-8b44ab246/",
+    scholar: "https://scholar.google.com/citations?user=CwqCAlUAAAAJ&hl=en",
   },
   greeting: "Hello, I'm",
   // Cycled in the intro: "I work on …"
@@ -192,16 +191,19 @@ export const research = [
     type: "Publication",
     meta: "Robotics, Automation and Intelligent Computing · Cambridge Scholars Publishing · Aug 2025 · with D. Bangoria",
     title: "Advancing Leukemia Detection: Automated Bone Marrow Cell Classification using Transfer Learning",
+    scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=CwqCAlUAAAAJ&citation_for_view=CwqCAlUAAAAJ:d1gkVwhDpl0C",
   },
   {
     type: "Publication",
     meta: "AIP Conference Proceedings, vol. 3255 · 2025 · co-author · cited by 2",
     title: "A review on Leukemia Cancer detection and classification: Integrating classical approaches to advanced AI techniques",
+    scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=CwqCAlUAAAAJ&citation_for_view=CwqCAlUAAAAJ:u5HHmVD_uO8C",
   },
   {
     type: "Conference poster",
-    meta: "Poster · AGU · Feb 2024",
-    title: "AGU Chapman Conference: Remote Sensing of the Water Cycle, Honolulu, Hawaii",
+    meta: "AGU Chapman Conference: Remote Sensing of the Water Cycle · Honolulu, Hawaii · Feb 2024",
+    title: "A Study on the Coupling Relationship among Global Sea Surface Temperature and Indian Summer Monsoon Rainfall",
+    scholar: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=CwqCAlUAAAAJ&citation_for_view=CwqCAlUAAAAJ:u-x6o8ySG0sC",
   },
 ];
 

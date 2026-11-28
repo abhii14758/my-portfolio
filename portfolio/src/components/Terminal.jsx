@@ -83,6 +83,7 @@ function output(cmd) {
           email     <L href={`mailto:${profile.email}`}>{profile.email}</L>
           {"\n"}github    <L href={profile.socials.github}>github.com/abhii14758</L>
           {"\n"}linkedin  <L href={profile.socials.linkedin}>linkedin.com/in/abhi-bhimani</L>
+          {"\n"}scholar   <L href={profile.socials.scholar}>Google Scholar profile</L>
         </>
       );
     case "education":
@@ -110,6 +111,7 @@ export default function Terminal() {
   const [typing, setTyping] = useState(null);
   const [ready, setReady] = useState(false);
   const [value, setValue] = useState("");
+  const [focused, setFocused] = useState(false);
   const panel = useRef(null);
   const body = useRef(null);
   const input = useRef(null);
@@ -218,7 +220,13 @@ export default function Terminal() {
           <i className="block h-2.5 w-2.5 rounded-full bg-[#4ade80]" />
         </span>
         <span>abhi@portfolio: ~</span>
-        <span className="ml-auto">zsh</span>
+        <span className="ml-auto flex items-center gap-1.5">
+          <span className="relative flex h-1.5 w-1.5" aria-hidden>
+            <span className="ping-ring absolute inset-0 rounded-full bg-[#4ade80]" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
+          </span>
+          zsh
+        </span>
       </div>
 
       <div
@@ -249,13 +257,19 @@ export default function Terminal() {
           </div>
         )}
         {ready && (
-          <div className="flex min-h-[1.6em] items-baseline">
+          <div className="relative flex min-h-[1.6em] items-baseline">
             <Prompt />
+            {/* A blinking block waits at the prompt until someone clicks in. */}
+            {!focused && !value && (
+              <span aria-hidden className="caret-blink pointer-events-none absolute inline-block h-[1.1em] w-[0.6em] translate-y-[2px] bg-[#38bdf8]/80" style={{ marginLeft: 0 }} />
+            )}
             <input
               ref={input}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={onKey}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
               aria-label="Type a terminal command, for example help"
               autoComplete="off"
               autoCapitalize="off"
