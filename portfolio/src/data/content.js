@@ -26,7 +26,7 @@ export const profile = {
 
 // Short proof points under the hero. Every item is on the résumé.
 export const proof = [
-  { value: "RAG", label: "Production chatbot platform, multi-tenant" },
+  { value: "1+ year", label: "Building production GenAI and RAG systems" },
   { value: "Graph RAG", label: "Data layer for a Govt. of India tender" },
   { value: "NSE > 0.9", label: "River discharge forecasting at ISRO-SAC" },
   { value: "2 papers", label: "Published, plus an AGU conference poster" },
@@ -43,7 +43,7 @@ export const strengths = [
   },
   {
     icon: "file",
-    title: "Document intelligence & knowledge graphs",
+    title: "Document AI & knowledge graphs",
     text: "Turning huge, messy documents into structured knowledge: OCR, parsing, chunking, ontology-driven extraction and Graph RAG.",
     proof: ["Own the ETL for 500 to 1,000+ page engineering reports", "Building toward a unified enterprise knowledge graph"],
     link: "parakh",
@@ -75,9 +75,9 @@ export const caseStudies = [
       "MyBotGenie is a multi-tenant RAG chatbot platform built on a Milvus retrieval core. For its top-tier enterprise clients, I built a separate, Azure-native ingestion and retrieval path, and upgraded the reranker every client's answers depend on.",
     role: "Built the Azure pipeline and led the reranker evaluation. The wider platform is a team system.",
     built: [
-      "Ingestion from Azure Blob Storage with batched embedding generation using Azure OpenAI text-embedding-3-large.",
-      "Azure AI Search index schema designed for both vector and semantic search.",
-      "A query flow that combines vector search, hybrid keyword-plus-vector search and semantic reranking.",
+      "An Azure-native ingestion pipeline: documents from Azure Blob Storage, batched embeddings with Azure OpenAI text-embedding-3-large, indexed in Azure AI Search.",
+      "Idempotent re-ingestion with stable chunk IDs, so updated documents overwrite instead of duplicating.",
+      "A hybrid retrieval flow: vector and keyword-plus-vector search run in parallel, results are merged and de-duplicated, then semantically reranked before they reach the LLM.",
       "Benchmarked the quantized production reranker against full-precision bge-reranker-v2-m3, then switched production to the full model.",
     ],
     highlight: { value: "3-stage", label: "retrieval: vector, hybrid and semantic reranking" },
@@ -89,8 +89,8 @@ export const caseStudies = [
         { label: "Ingest", tool: "Azure Blob Storage", detail: "Client documents land in Blob Storage and are chunked for indexing." },
         { label: "Embed", tool: "Azure OpenAI", detail: "Chunks are embedded in batches with text-embedding-3-large." },
         { label: "Index", tool: "Azure AI Search", detail: "A custom schema supports vector, keyword and semantic search on the same index." },
-        { label: "Retrieve", tool: "Vector + hybrid", detail: "Pure vector and hybrid queries run together and their results are merged." },
-        { label: "Rerank", tool: "Semantic ranker", detail: "Semantic reranking orders the merged results before they reach the model." },
+        { label: "Retrieve", tool: "Vector + hybrid", detail: "Vector and keyword-plus-vector queries run in parallel; results are merged and de-duplicated." },
+        { label: "Rerank", tool: "Semantic ranker", detail: "Semantic reranking orders the merged results, and weak matches are cut before they reach the model." },
         { label: "Answer", tool: "LLM", detail: "The best context is passed to the LLM to answer the user." },
       ],
     },
@@ -105,14 +105,14 @@ export const caseStudies = [
     role: "Designed the stack and wrote most of the custom metrics and tracing myself, using Claude Code to speed up the integration.",
     built: [
       "Metrics in Prometheus, logs in Loki and traces in Tempo, all explored in Grafana.",
-      "Custom OpenTelemetry instrumentation across the API, LLM calls and the vector database.",
+      "Custom metrics and traces with OpenTelemetry and Traceloop across the API, LLM calls and the vector database.",
       "Dashboards for API health and latency, LLM token usage and cost, Milvus search performance, and infrastructure.",
       "LLM token and cost tracking, so spend is visible as it happens.",
     ],
     highlight: { value: "3 signals", label: "metrics, logs and traces in one Grafana stack" },
     outcome: "API health, request traces, LLM spend, vector search and infrastructure are now visible in one place.",
-    stack: ["Prometheus", "Loki", "Tempo", "Grafana", "OpenTelemetry"],
-    dashboards: ["API health & latency", "LLM tokens & cost", "Milvus search", "Infrastructure"],
+    stack: ["OpenTelemetry", "Traceloop", "Prometheus", "Loki", "Tempo", "Grafana"],
+    dashboards: ["API health & latency", "LLM tokens & cost", "Milvus health", "Infrastructure"],
     pipeline: {
       title: "telemetry flow",
       steps: [
@@ -130,21 +130,21 @@ export const caseStudies = [
     org: "Silver Touch Technologies · PARAKH for RITES",
     title: "Turning 1,000-page engineering reports into a knowledge graph",
     summary:
-      "PARAKH is an AI platform, built for a RITES (Government of India) tender, that helps appraise Detailed Project Reports: engineering documents that often run past 1,000 pages. I'm one of two engineers on the data and knowledge layer of a four-person team.",
-    role: "Co-own the data layer. I built the ETL pipeline and contribute to the knowledge-graph architecture.",
+      "PARAKH is an AI-assisted platform, built for a RITES (Government of India) tender, that appraises Detailed Project Reports for rail, highway, bridge, metro, port and airport projects. These reports often run past 1,000 pages. I co-own the data and knowledge layer, two of a four-person team.",
+    role: "Co-own the data and knowledge layer. I built the document ETL pipeline and am building the knowledge-graph layer with my teammate.",
     built: [
-      "An ETL pipeline that ingests 500 to 1,000+ page reports through OCR, document parsing and chunking.",
+      "A document ETL pipeline (OCR, parsing, chunking) for scanned, digital and mixed reports of 500 to 1,000+ pages.",
       "Ontology-driven extraction that feeds a graph-based knowledge base.",
-      "A multi-branch design that unifies engineering standards, reference knowledge and project reports into one Enterprise Knowledge Graph.",
+      "A multi-branch Graph RAG design that unifies engineering standards, reference books and project reports into one enterprise knowledge graph.",
       "Entity and relationship resolution, conflict resolution and confidence aggregation, so the graph can support AI-assisted, explainable appraisal.",
     ],
     highlight: { value: "1,000+", label: "pages in a single report, parsed and structured" },
     outcome: "A graph-based knowledge layer the appraisal engine can query with Graph RAG, instead of searching raw PDFs.",
     stack: ["Neo4j / Apache AGE", "Qdrant", "Gemma via vLLM", "BGE-Large", "FastAPI", "Next.js", "Kubernetes"],
-    stackNote: "Architecture proposed for the tender.",
+    stackNote: "Proposed stack for the tender: fully self-hosted, with no external AI APIs.",
     pipeline: {
       title: "knowledge pipeline",
-      inputs: ["Engineering standards", "Reference knowledge", "Project DPRs"],
+      inputs: ["Engineering standards", "Reference books", "Project DPRs"],
       steps: [
         { label: "Parse", tool: "OCR + parsing", detail: "Digital, scanned and mixed-format PDFs become clean, structured text." },
         { label: "Chunk", tool: "Chunking", detail: "Long reports are split into retrieval-ready chunks." },
