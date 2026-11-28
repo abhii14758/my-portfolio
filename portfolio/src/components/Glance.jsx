@@ -93,7 +93,7 @@ export default function Glance() {
           {proof.map((p) => (
             <div key={p.label} data-stat className="flex flex-col-reverse gap-2 bg-bg p-5 sm:p-7">
               <dt className="text-xs leading-snug text-subtle sm:text-sm">{p.label}</dt>
-              <dd data-count={p.value} className="font-display text-3xl font-semibold tracking-tight tabular-nums text-fg sm:text-4xl">
+              <dd data-count={p.value} className="whitespace-nowrap font-display text-3xl font-semibold tracking-tight tabular-nums text-fg sm:text-4xl lg:text-[2.1rem] xl:text-4xl">
                 {p.value}
               </dd>
             </div>

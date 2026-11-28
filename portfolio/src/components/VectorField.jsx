@@ -49,8 +49,8 @@ export default function VectorField({ className = "" }) {
       const mobile = w < 640;
       // Query position: the pointer if it moved recently, otherwise a slow Lissajous drift.
       const idle = !pointer.active || performance.now() - pointer.lastMove > 2500;
-      const tx = idle ? 0.62 + Math.sin(t * 0.00031) * 0.28 : pointer.x / w;
-      const ty = idle ? 0.45 + Math.sin(t * 0.00047 + 1) * 0.3 : pointer.y / h;
+      const tx = idle ? 0.55 + Math.sin(t * 0.00031) * 0.38 : pointer.x / w;
+      const ty = idle ? 0.55 + Math.sin(t * 0.00047 + 1) * 0.35 : pointer.y / h;
       q.x += (tx - q.x) * (reduce ? 1 : 0.08);
       q.y += (ty - q.y) * (reduce ? 1 : 0.08);
       const qx = q.x * w, qy = q.y * h;
@@ -66,7 +66,7 @@ export default function VectorField({ className = "" }) {
           const dx = ax - b.x * w, dy = ay - b.y * h;
           const d = dx * dx + dy * dy;
           if (d < linkDist * linkDist) {
-            ctx.strokeStyle = `rgb(${colors.line} / ${0.08 * (1 - Math.sqrt(d) / linkDist)})`;
+            ctx.strokeStyle = `rgb(${colors.line} / ${0.12 * (1 - Math.sqrt(d) / linkDist)})`;
             ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(b.x * w, b.y * h); ctx.stroke();
           }
         }
@@ -109,7 +109,7 @@ export default function VectorField({ className = "" }) {
           ctx.fillStyle = `rgb(${colors.accent} / ${0.18 * p.glow})`;
           ctx.beginPath(); ctx.arc(px, py, rad + 7 * p.glow, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.fillStyle = p.glow > 0.05 ? `rgb(${colors.accent} / ${0.45 + 0.55 * p.glow})` : `rgb(${colors.line} / 0.32)`;
+        ctx.fillStyle = p.glow > 0.05 ? `rgb(${colors.accent} / ${0.45 + 0.55 * p.glow})` : `rgb(${colors.line} / 0.42)`;
         ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
       }
 

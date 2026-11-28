@@ -120,8 +120,15 @@ export default function SignalPath() {
             </ol>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[520px]">
-            <svg viewBox="0 0 520 560" className="h-auto w-full" role="img" aria-label="A document flows through ingest, parsing, indexing, retrieval, reranking and monitoring.">
+          <div className="card relative mx-auto w-full max-w-[560px] overflow-hidden">
+            <div className="flex items-center justify-between border-b hairline px-5 py-3 font-mono text-[11px] text-subtle">
+              <span className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent2" aria-hidden /> signal path
+              </span>
+              <span>doc → answer</span>
+            </div>
+            <div className="grid-bg pointer-events-none absolute inset-0 top-10 opacity-70" aria-hidden />
+            <svg viewBox="0 0 520 560" className="relative h-auto w-full px-2 py-4" role="img" aria-label="A document flows through ingest, parsing, indexing, retrieval, reranking and monitoring.">
               <defs>
                 <linearGradient id="sp-grad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="rgb(var(--accent))" />
@@ -140,8 +147,11 @@ export default function SignalPath() {
                   <circle r="26" className="sp-halo" />
                   <circle r="17" className="sp-dot" />
                   <text textAnchor="middle" dy="4.5" className="sp-num">{String(i + 1).padStart(2, "0")}</text>
-                  <text x={x > 260 ? -36 : 36} dy="5" textAnchor={x > 260 ? "end" : "start"} className="sp-label">
+                  <text x={x > 260 ? -36 : 36} dy="-1" textAnchor={x > 260 ? "end" : "start"} className="sp-label">
                     {signalPath[i].short}
+                  </text>
+                  <text x={x > 260 ? -36 : 36} dy="15" textAnchor={x > 260 ? "end" : "start"} className="sp-tag">
+                    {signalPath[i].tag.toLowerCase()}
                   </text>
                 </g>
               ))}
