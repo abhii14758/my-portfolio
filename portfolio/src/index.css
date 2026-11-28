@@ -1,21 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:ital,wght@1,100&family=Quicksand:wght@300&family=Raleway:wght@100;200&family=Roboto:ital,wght@0,100;1,100&family=Ysabeau+SC:wght@200&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300&family=Ysabeau+SC:wght@100;200&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer components{
-    .ConnectIcon{
-        @apply  w-16 h-16 bg-black bg-opacity-25 text-lightText text-xl inline-flex items-center justify-center rounded-md shadow-2xl hover:bg-opacity-40 hover:-translate-y-1 transition-all hover:text-white cursor-pointer duration-300;     
+@layer base {
+  :root {
+    --bg: 247 248 246;
+    --surface: 255 255 255;
+    --elevated: 240 242 239;
+    --line: 24 30 28;
+    --fg: 14 19 17;
+    --muted: 74 84 80;
+    --subtle: 118 128 124;
+    --accent: 5 150 105;
+    --accent-fg: 255 255 255;
+    --accent2: 79 70 229;
+    --line-alpha: 0.1;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 9 12 11;
+    --surface: 16 20 19;
+    --elevated: 22 28 26;
+    --line: 220 235 228;
+    --fg: 236 241 238;
+    --muted: 164 176 171;
+    --subtle: 112 124 119;
+    --accent: 52 211 153;
+    --accent-fg: 4 20 14;
+    --accent2: 129 140 248;
+    --line-alpha: 0.09;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
-.resumeLi {
-    @apply w-full h-20  font-titleFont bg-black bg-opacity-25 text-xl text-lightText flex justify-center cursor-pointer hover:bg-opacity-60 duration-300 items-center rounded-[20px];
-}
-
-.active{
-    color: white;
+@layer components {
+  .hairline { border-color: rgb(var(--line) / var(--line-alpha)); }
+  .container-x { @apply mx-auto w-full max-w-content px-5 sm:px-8; }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+  .card {
+    @apply relative rounded-2xl border bg-surface/70 backdrop-blur-sm;
+    border-color: rgb(var(--line) / var(--line-alpha));
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium text-muted transition-colors;
+    border-color: rgb(var(--line) / var(--line-alpha));
+    background: rgb(var(--elevated) / 0.6);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg shadow-[0_8px_30px_-10px_rgb(var(--accent)/0.7)] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-12px_rgb(var(--accent)/0.8)];
+  }
+  .btn-ghost {
+    @apply btn border text-fg hover:bg-elevated;
+    border-color: rgb(var(--line) / 0.16);
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border text-muted transition-all duration-200 hover:-translate-y-0.5 hover:text-accent;
+    border-color: rgb(var(--line) / var(--line-alpha));
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--line) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 75%);
+  }
+  .text-gradient {
+    background: linear-gradient(110deg, rgb(var(--accent)) 10%, rgb(var(--accent2)) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Cursor-following glow on cards; JS sets --mx / --my. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.1), transparent 40%);
+  }
+  .spotlight:hover::before { opacity: 1; }
 }
