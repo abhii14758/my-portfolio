@@ -31,7 +31,7 @@ export const profile = {
 export const proof = [
   { value: "1+ year", label: "Building production GenAI and RAG systems" },
   { value: "2,500+ pages", label: "Per-report document pipeline for a Govt. of India tender" },
-  { value: "NSE 0.9+", label: "Discharge forecasts at ISRO-SAC, up from a 0.70–0.80 baseline" },
+  { value: "NSE 0.9+", label: "Discharge forecasts at ISRO\u2011SAC, up from a 0.70–0.80 baseline" },
   { value: "2 papers", label: "Published, plus an AGU conference poster" },
 ];
 
