@@ -48,7 +48,7 @@ function output(cmd) {
       return (
         <>
           <A>{profile.name}</A>
-          {`\n${profile.role} · ${profile.company}\n${profile.location}`}
+          {`\n${profile.role} · ${profile.company}\n${profile.location}\n2+ years in AI/ML · Silver Touch (now) + ISRO-SAC (1 yr)`}
         </>
       );
     case "focus":

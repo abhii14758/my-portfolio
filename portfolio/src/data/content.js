@@ -18,17 +18,17 @@ export const profile = {
   // Cycled in the intro: "I work on …"
   focus: ["RAG pipelines", "knowledge graphs", "document AI", "LLM observability", "deep-learning research"],
   intro:
-    "I'm an AI/ML Engineer at Silver Touch Technologies in Ahmedabad. I build retrieval-augmented generation systems, knowledge graphs over very large engineering documents, and the observability that shows how they behave in production. Before that, I spent a year on deep-learning research at ISRO's Space Applications Centre.",
+    "I'm an AI/ML Engineer at Silver Touch Technologies in Ahmedabad. I build retrieval-augmented generation systems, knowledge graphs over very large engineering documents, and the observability that shows how they behave in production. Before that, I spent a year on deep-learning research at ISRO's Space Applications Centre. That's 2+ years in AI/ML so far.",
   facts: ["B.Tech Computer Engineering, CHARUSAT · CGPA 9.07", "2 publications · AGU conference poster"],
   bio: [
     "My work sits in the parts of an AI system that decide whether it holds up: getting messy documents in, finding the right context, and seeing what the system is doing once it's live.",
-    "I joined Silver Touch Technologies as an intern in July 2025 and went full-time in November. My research background, at ISRO's Space Applications Centre and in published work on medical imaging, means I care about evaluation, not just demos.",
+    "I have 2+ years in AI/ML: a year of research at ISRO's Space Applications Centre (May 2024 – May 2025), then Silver Touch Technologies since July 2025, first as an intern and full-time from November. That research background, along with published work on medical imaging, means I care about evaluation, not just demos.",
   ],
 };
 
 // Short proof points under the hero. Every figure was confirmed by Abhi.
 export const proof = [
-  { value: "1+ year", label: "Building production GenAI and RAG systems" },
+  { value: "2+ years", label: "In AI/ML: Silver Touch (ongoing) and a year at ISRO\u2011SAC" },
   { value: "2,500+ pages", label: "Per-report document pipeline for a Govt. of India tender" },
   { value: "NSE 0.9+", label: "Discharge forecasts at ISRO\u2011SAC, up from a 0.70–0.80 baseline" },
   { value: "2 papers", label: "Published, plus an AGU conference poster" },
