@@ -6,8 +6,7 @@
     <title>Abhi Bhimani · AI/ML Engineer</title>
     <meta name="description" content="Abhi Bhimani is an AI/ML Engineer in Ahmedabad with 2+ years in AI/ML, building production RAG systems, knowledge graphs and LLM observability." />
     <meta name="author" content="Abhi Bhimani" />
-    <meta name="theme-color" content="#060911" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f8fafc" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Abhi Bhimani · AI/ML Engineer" />
     <meta property="og:description" content="Production RAG systems, knowledge graphs and LLM observability." />
@@ -15,14 +14,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       // Set the theme before first paint to avoid a flash.
+      // Light is the default; dark only when the visitor chose it with the toggle.
       (function () {
+        var dark = false;
         try {
-          var t = localStorage.getItem("theme");
-          var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.classList.toggle("dark", dark);
+          dark = localStorage.getItem("theme") === "dark";
         } catch (e) {
-          document.documentElement.classList.add("dark");
+          /* storage unavailable: stay light */
         }
+        document.documentElement.classList.toggle("dark", dark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#060911" : "#f8fafc");
       })();
     </script>
   </head>
